@@ -51,6 +51,56 @@ public class ManaFlowerBlock extends BushBlock implements IWandable, IWandHUD {
     private static final net.minecraft.util.ResourceLocation RED_STRING_RELAY =
             new net.minecraft.util.ResourceLocation("botania", "red_string_relay");
 
+    @Override
+    public boolean eventReceived(BlockState state, World world, BlockPos pos, int id, int param) {
+        if (id == BrookbellBlockEntity.RIPPLE_EVENT) {
+            TileEntity tile = world.getTileEntity(pos);
+            if (tile instanceof BrookbellBlockEntity) {
+                if (world.isRemote) {
+                    ((BrookbellBlockEntity) tile).showRipple();
+                }
+                return true;
+            }
+        }
+        if (id == MelodiaBlockEntity.NOTE_EVENT || id == MelodiaBlockEntity.CHORD_EVENT) {
+            TileEntity tile = world.getTileEntity(pos);
+            if (tile instanceof MelodiaBlockEntity) {
+                if (world.isRemote) {
+                    ((MelodiaBlockEntity) tile).showNote(param, id == MelodiaBlockEntity.CHORD_EVENT);
+                }
+                return true;
+            }
+        }
+        if (id == WardeniaBlockEntity.GUARD_EVENT) {
+            TileEntity tile = world.getTileEntity(pos);
+            if (tile instanceof WardeniaBlockEntity) {
+                if (world.isRemote) {
+                    ((WardeniaBlockEntity) tile).showShield();
+                }
+                return true;
+            }
+        }
+        if (id == ReaperbloomBlockEntity.HARVEST_EVENT) {
+            TileEntity tile = world.getTileEntity(pos);
+            if (tile instanceof ReaperbloomBlockEntity) {
+                if (world.isRemote) {
+                    ((ReaperbloomBlockEntity) tile).showHarvest();
+                }
+                return true;
+            }
+        }
+        if (id == BoltbloomBlockEntity.ABSORB_EVENT) {
+            TileEntity tile = world.getTileEntity(pos);
+            if (tile instanceof BoltbloomBlockEntity) {
+                if (world.isRemote) {
+                    ((BoltbloomBlockEntity) tile).showAbsorption();
+                }
+                return true;
+            }
+        }
+        return super.eventReceived(state, world, pos, id, param);
+    }
+
     public ManaFlowerBlock(Supplier<? extends TileEntity> factory, String... tooltip) {
         this(AbstractBlock.Properties.create(Material.PLANTS)
                 .doesNotBlockMovement()

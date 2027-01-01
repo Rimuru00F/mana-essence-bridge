@@ -1,0 +1,44 @@
+{
+  "name": "item.manaessencebridge.alfheim_snow_globe",
+  "category": "botania:manaessencebridge",
+  "icon": "manaessencebridge:alfheim_snow_globe",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "text",
+      "text": "manaessencebridge.page.globe_ritual"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "multiblock": {
+        "mapping": {
+          "S": "minecraft:snow_block",
+          "0": "botania:livingrock"
+        },
+        "pattern": [
+          ["_S_"],
+          ["_0_"]
+        ],
+        "symmetrical": true
+      },
+      "enable_visualize": true,
+      "text": "manaessencebridge.page.globe_structure"
+    },
+    {
+      "type": "text",
+      "text": "manaessencebridge.page.globe_rescue"
+    },
+    {
+      "type": "text",
+      "text": "manaessencebridge.page.globe_winter"
+    },
+    {
+      "type": "text",
+      "text": "manaessencebridge.page.globe_gift"
+    },
+    {
+      "type": "text",
+      "text": "manaessencebridge.page.globe_christmas"
+    }
+  ]
+}

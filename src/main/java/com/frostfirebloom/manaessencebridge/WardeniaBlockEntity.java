@@ -24,6 +24,30 @@ import vazkii.botania.api.subtile.TileEntityFunctionalFlower;
  * Работает с любой пашней, не только с Mystical Agriculture.
  */
 public class WardeniaBlockEntity extends TileEntityFunctionalFlower implements FlowerStatus {
+    static final int GUARD_EVENT = 3;
+    public static final int GUARD_TICKS = 24;
+    private long lastSignal = -GUARD_TICKS;
+    private long guardedAt = -GUARD_TICKS;
+
+    private void flashShield() {
+        World world = getWorld();
+        if (!(world instanceof ServerWorld)) return;
+        long now = world.getGameTime();
+        if (now - lastSignal < 5) return;
+        lastSignal = now;
+        world.addBlockEvent(getPos(), getBlockState().getBlock(), GUARD_EVENT, 0);
+    }
+
+    void showShield() {
+        long now = getWorld().getGameTime();
+        // Keep an active shield open on successive hits.
+        guardedAt = now - guardedAt < GUARD_TICKS - 7 ? now - 4 : now;
+    }
+
+    public float guardAge(float partial) {
+        return getWorld().getGameTime() - guardedAt + partial;
+    }
+
 
     public static final int RANGE = 4;
     /** Сколько снарядов цветок погасил с загрузки - для Jade/TOP. */
@@ -111,6 +135,7 @@ public class WardeniaBlockEntity extends TileEntityFunctionalFlower implements F
             shot.remove();
             addMana(-cost);
             blocked++;
+            flashShield();
         }
     }
 
@@ -158,6 +183,7 @@ public class WardeniaBlockEntity extends TileEntityFunctionalFlower implements F
             }
             mob.velocityChanged = true;
             addMana(-BridgeConfig.wardeniaPushCost());
+            flashShield();
         }
     }
 
@@ -184,7 +210,7 @@ public class WardeniaBlockEntity extends TileEntityFunctionalFlower implements F
      * квадрате 9x9, на пашне не выше блока над цветком и не ниже зоны цветка
      * (у парящей - на 16 блоков вниз). Ищем среди загруженных цветков.
      */
-    private static boolean guarded(IWorld world, BlockPos farmland) {
+    private static boolean guardFarmland(IWorld world, BlockPos farmland) {
         for (WardeniaBlockEntity flower : new java.util.ArrayList<>(LOADED)) {
             if (flower.isRemoved() || flower.getWorld() != world || flower.redstoneSignal != 0 || flower.getMana() <= 0) {
                 continue;
@@ -192,6 +218,7 @@ public class WardeniaBlockEntity extends TileEntityFunctionalFlower implements F
             BlockPos c = flower.getEffectivePos();
             if (Math.abs(farmland.getX() - c.getX()) <= RANGE && Math.abs(farmland.getZ() - c.getZ()) <= RANGE
                     && farmland.getY() >= c.getY() - flower.below() && farmland.getY() <= c.getY() + 1) {
+                flower.flashShield();
                 return true;
             }
         }
@@ -200,7 +227,7 @@ public class WardeniaBlockEntity extends TileEntityFunctionalFlower implements F
 
     /** Пашню у Стражении нельзя вытоптать - ни игроку, ни мобу. */
     public static void onTrample(BlockEvent.FarmlandTrampleEvent event) {
-        if (guarded(event.getWorld(), event.getPos())) {
+        if (guardFarmland(event.getWorld(), event.getPos())) {
             event.setCanceled(true);
         }
     }
@@ -247,6 +274,7 @@ public class WardeniaBlockEntity extends TileEntityFunctionalFlower implements F
             if (flower.canGuard(world) && flower.inZone(at.x, at.y, at.z)) {
                 event.setCanceled(true);
                 flower.addMana(-BridgeConfig.wardeniaExplosionCost());
+                flower.flashShield();
                 world.spawnParticle(ParticleTypes.CLOUD, at.x, at.y, at.z, 30, 0.8, 0.8, 0.8, 0.05);
                 world.playSound(null, at.x, at.y, at.z, net.minecraft.util.SoundEvents.BLOCK_FIRE_EXTINGUISH,
                         net.minecraft.util.SoundCategory.BLOCKS, 1.0F, 0.8F);
@@ -270,6 +298,7 @@ public class WardeniaBlockEntity extends TileEntityFunctionalFlower implements F
                     && flower.inZone(e.getPosX(), e.getPosY(), e.getPosZ()));
             if (blocks || entities) {
                 flower.addMana(-BridgeConfig.wardeniaExplosionCost());
+                flower.flashShield();
             }
         }
     }

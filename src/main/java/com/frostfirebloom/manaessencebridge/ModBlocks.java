@@ -135,6 +135,11 @@ public final class ModBlocks {
     public static final RegistryObject<Block> EXPANDER_CRYSTAL =
             BLOCKS.register("expander_crystal", ExpanderCrystalBlock::new);
 
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<TileEntityType<ExpanderCrystalBlockEntity>> EXPANDER_CRYSTAL_BE =
+            BLOCK_ENTITIES.register("expander_crystal", () -> TileEntityType.Builder
+                    .create(ExpanderCrystalBlockEntity::new, EXPANDER_CRYSTAL.get()).build(null));
+
     /** Праздничный мана-тортик (пасхалка 17 октября) - блок без блок-сущности, как ванильный торт. */
     public static final RegistryObject<Block> BIRTHDAY_CAKE =
             BLOCKS.register("birthday_cake", BirthdayCakeBlock::new);

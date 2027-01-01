@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/item/tertium_mana_catalyst_left.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "emissive_ambient": true,
+  "ambientocclusion": false,
+  "gui_light": "front",
+  "textures": {
+    "particle": "manaessencebridge:item/tertium_mana_catalyst"
+  }
+}

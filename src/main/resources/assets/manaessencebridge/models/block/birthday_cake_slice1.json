@@ -1,10 +1,12 @@
 {
-  "parent": "minecraft:block/cake_slice1",
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/block/birthday_cake_slice1.obj",
+  "flip-v": false,
+  "detectCullableFaces": false,
+  "ambientToFullbright": true,
+  "ambientocclusion": false,
   "textures": {
-    "particle": "manaessencebridge:block/birthday_cake_side",
-    "bottom": "manaessencebridge:block/birthday_cake_bottom",
-    "top": "manaessencebridge:block/birthday_cake_top",
-    "side": "manaessencebridge:block/birthday_cake_side",
-    "inside": "manaessencebridge:block/birthday_cake_inside"
+    "particle": "manaessencebridge:block/birthday_cake_side"
   }
 }

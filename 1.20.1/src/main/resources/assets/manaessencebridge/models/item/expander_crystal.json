@@ -1,3 +1,12 @@
 {
-  "parent": "manaessencebridge:block/expander_crystal"
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/block/expander_crystal_inventory.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "emissive_ambient": true,
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "manaessencebridge:block/expander_crystal"
+  }
 }

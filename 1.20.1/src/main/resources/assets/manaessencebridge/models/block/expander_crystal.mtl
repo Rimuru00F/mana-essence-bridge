@@ -1,0 +1,20 @@
+newmtl stone
+Kd 1 1 1
+Ka 0 0 0
+map_Kd manaessencebridge:block/expander_crystal_atlas
+
+newmtl glow
+Kd 1 1 1
+Ka 1 1 1
+map_Kd manaessencebridge:block/expander_crystal_atlas
+
+newmtl pulse
+Kd 1 1 1
+Ka 1 1 1
+forge_TintIndex 0
+map_Kd manaessencebridge:block/expander_crystal_atlas
+
+newmtl item
+Kd 1 1 1
+Ka 1 1 1
+map_Kd manaessencebridge:block/expander_crystal_item

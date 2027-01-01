@@ -1,5 +1,7 @@
 package com.frostfirebloom.manaessencebridge;
 
+import com.frostfirebloom.manaessencebridge.client.*;
+
 import com.frostfirebloom.manaessencebridge.client.ClientHudHandler;
 import com.frostfirebloom.manaessencebridge.compat.TopIntegration;
 import com.frostfirebloom.manaessencebridge.client.ClientTooltipHandler;
@@ -49,6 +51,9 @@ public class ManaEssenceBridge {
         modEventBus.addListener(ManaFertilizerItem::onCommonSetup);
         ModItems.ITEMS.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
+        LanternSpirit.TYPES.register(modEventBus);
+        SiphonParticles.PARTICLES.register(modEventBus);
+        ResonanceParticles.PARTICLES.register(modEventBus);
         modEventBus.addListener(ModItems::addToCreativeTab);
 
         // Регистрация капабилити
@@ -65,6 +70,10 @@ public class ManaEssenceBridge {
         MinecraftForge.EVENT_BUS.register(new PoolDropHandler());
         MinecraftForge.EVENT_BUS.register(new PoolAutoPull());
         MinecraftForge.EVENT_BUS.register(new CakeDay());
+        MinecraftForge.EVENT_BUS.register(new SnowGlobeEvents());
+        MinecraftForge.EVENT_BUS.register(SoulLanternEvents.INSTANCE);
+        MinecraftForge.EVENT_BUS.register(new SoulLanternRitual());
+        MinecraftForge.EVENT_BUS.addListener(SnowGlobePassives::onPlayerTick);
         MinecraftForge.EVENT_BUS.addListener(WardeniaBlockEntity::onTrample);
         MinecraftForge.EVENT_BUS.addListener(WardeniaBlockEntity::onExplosionStart);
         MinecraftForge.EVENT_BUS.addListener(WardeniaBlockEntity::onExplosionDetonate);
@@ -77,6 +86,7 @@ public class ManaEssenceBridge {
         MinecraftForge.EVENT_BUS.addListener(BirthdayCheerEffect::onManaDiscount);
         MinecraftForge.EVENT_BUS.addListener(BridgeCommand::register);
         MinecraftForge.EVENT_BUS.addListener(PoolLedger::onServerTick);
+        MinecraftForge.EVENT_BUS.addListener(ExpanderCrystalBlockEntity::onChunkLoad);
         MinecraftForge.EVENT_BUS.addListener(PoolNetwork::onLevelTick);
         MinecraftForge.EVENT_BUS.addListener(PoolExchange::onAddReloadListeners);
         MinecraftForge.EVENT_BUS.addListener(PoolExchange::onDatapackSync);
@@ -97,6 +107,33 @@ public class ManaEssenceBridge {
                     MinecraftForge.EVENT_BUS.register(new PoolGlowHandler());
                     MinecraftForge.EVENT_BUS.register(new WandHudAttacher());
                     modEventBus.addListener(CondenserRenderer::register);
+                    modEventBus.addListener(SoulLanternRenderer::entities);
+                    modEventBus.addListener(RelicRenderer::setup);
+                    MinecraftForge.EVENT_BUS.register(new SeasonalPoolRenderer());
+                    modEventBus.addListener(SeasonalPoolRenderer::registerModels);
+                    modEventBus.addListener(com.frostfirebloom.manaessencebridge.client.SoulLanternRenderer::registerModels);
+                    modEventBus.addListener(com.frostfirebloom.manaessencebridge.client.SoulLanternRenderer::setup);
+                    MinecraftForge.EVENT_BUS.addListener(com.frostfirebloom.manaessencebridge.client.SoulLanternRenderer::tick);
+                    modEventBus.addListener(CondenserRenderer::registerModels);
+                    modEventBus.addListener(LedgerRenderer::registerModels);
+                    modEventBus.addListener(ExpanderRenderer::registerModels);
+                    modEventBus.addListener(BoltbloomRenderer::registerModels);
+                    modEventBus.addListener(ReaperbloomRenderer::registerModels);
+                    modEventBus.addListener(EssentideRenderer::registerModels);
+                    modEventBus.addListener(MysticarnationRenderer::registerModels);
+                    modEventBus.addListener(WardeniaRenderer::registerModels);
+                    modEventBus.addListener(MelodiaRenderer::registerModels);
+                    modEventBus.addListener(BrookbellRenderer::registerModels);
+                    modEventBus.addListener(BumblebloomRenderer::registerModels);
+                    modEventBus.addListener(SiphonRenderer::registerModels);
+                    modEventBus.addListener(SiphonParticle::register);
+                    modEventBus.addListener(ResonanceRenderer::registerModels);
+                    modEventBus.addListener(CatalystRenderer::registerModels);
+                    modEventBus.addListener(CondensationLensRenderer::registerModels);
+                    modEventBus.addListener(ResonanceParticle::register);
+                    MinecraftForge.EVENT_BUS.addListener(ExpanderRenderer::onClientTick);
+                    MinecraftForge.EVENT_BUS.addListener(ExpanderRenderer::finishHalos);
+                    MinecraftForge.EVENT_BUS.addListener(ExpanderRenderer::onUnload);
                     modEventBus.addListener(com.frostfirebloom.manaessencebridge.client.ManaFlowerRenderer::register);
                 });
 

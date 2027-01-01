@@ -1,6 +1,7 @@
 package com.frostfirebloom.manaessencebridge;
 
 import net.minecraft.block.BlockState;
+import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.particles.ParticleTypes;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -29,6 +30,39 @@ public class MysticarnationBlockEntity extends TileEntityFunctionalFlower {
     private static final int DELAY = 5;
     private static final int ATTEMPTS = 4;
     private static final int COLOR = 0x95A60A;
+    private static final String GROWTH_TARGET = "mysticarnationTarget";
+    public static final int BLOOM_TICKS = 18;
+    public static final int WAVE_SLOTS = (BLOOM_TICKS + DELAY - 1) / DELAY;
+    private BlockPos pendingTarget;
+    private final BlockPos[] targets = new BlockPos[WAVE_SLOTS];
+    private final long[] starts = new long[WAVE_SLOTS];
+    private int nextWave;
+
+    public BlockPos growthTarget(int index) {
+        return targets[index];
+    }
+
+    public float growthAge(int index, float partialTicks) {
+        return targets[index] == null ? BLOOM_TICKS : getWorld().getGameTime() - starts[index] + partialTicks;
+    }
+
+    @Override
+    public void writeToPacketNBT(CompoundNBT tag) {
+        super.writeToPacketNBT(tag);
+        if (pendingTarget != null) {
+            tag.putLong(GROWTH_TARGET, pendingTarget.toLong());
+        }
+    }
+
+    @Override
+    public void readFromPacketNBT(CompoundNBT tag) {
+        super.readFromPacketNBT(tag);
+        if (getWorld() != null && getWorld().isRemote && tag.contains(GROWTH_TARGET)) {
+            targets[nextWave] = BlockPos.fromLong(tag.getLong(GROWTH_TARGET));
+            starts[nextWave] = getWorld().getGameTime();
+            nextWave = (nextWave + 1) % WAVE_SLOTS;
+        }
+    }
 
     public MysticarnationBlockEntity() {
         super(ModBlocks.MYSTICARNATION_BE.get());
@@ -80,6 +114,13 @@ public class MysticarnationBlockEntity extends TileEntityFunctionalFlower {
             state.randomTick(server, pos, random);
             if (server.getBlockState(pos) != state) {
                 addMana(-cost);
+                // Send the actual growth position once, without replaying old waves on chunk load.
+                pendingTarget = pos;
+                try {
+                    sync();
+                } finally {
+                    pendingTarget = null;
+                }
                 server.spawnParticle(ParticleTypes.HAPPY_VILLAGER,
                         pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 3, 0.3, 0.3, 0.3, 0.0);
             }

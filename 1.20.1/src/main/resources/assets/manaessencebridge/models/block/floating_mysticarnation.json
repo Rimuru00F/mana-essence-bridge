@@ -2,10 +2,17 @@
   "parent": "minecraft:block/block",
   "loader": "botania:floating_flower",
   "flower": {
-    "parent": "botania:block/shapes/cross",
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "manaessencebridge:models/block/mysticarnation.obj",
+    "flip_v": false,
+    "automatic_culling": false,
+    "emissive_ambient": true,
+    "ambientocclusion": false,
     "textures": {
-      "cross": "manaessencebridge:block/mysticarnation"
+      "particle": "manaessencebridge:block/mysticarnation"
     },
     "render_type": "minecraft:cutout"
-  }
+  },
+  "render_type": "minecraft:cutout"
 }

@@ -26,7 +26,8 @@ public class ResonanceCrystalItem extends Item {
     public ResonanceCrystalItem() {
         super(new Item.Properties()
                 .group(ItemGroup.MISC)
-                .maxStackSize(1));
+                .maxStackSize(1)
+                .setISTER(() -> () -> new com.frostfirebloom.manaessencebridge.client.ResonanceRenderer()));
     }
 
     @Override

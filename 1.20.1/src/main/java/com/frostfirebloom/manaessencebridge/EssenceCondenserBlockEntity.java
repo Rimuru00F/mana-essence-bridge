@@ -484,6 +484,7 @@ public class EssenceCondenserBlockEntity extends BlockEntity implements WandBind
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
+        if (tag.contains("lastCondenseEffect")) lastEffects = tag.getLong("lastCondenseEffect");
         filterTier = tag.getInt(TAG_FILTER);
         reserve = 0;
         for (int r : RESERVES) {
@@ -500,6 +501,7 @@ public class EssenceCondenserBlockEntity extends BlockEntity implements WandBind
     public CompoundTag getUpdateTag() {
         CompoundTag tag = new CompoundTag();
         saveAdditional(tag);
+        tag.putLong("lastCondenseEffect", lastEffects);
         return tag;
     }
 
@@ -584,5 +586,28 @@ public class EssenceCondenserBlockEntity extends BlockEntity implements WandBind
         public boolean isItemValid(int slot, @Nonnull ItemStack stack) {
             return false;
         }
+    }
+
+    private int visualTicks;
+    private int lastStep = 1;
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, EssenceCondenserBlockEntity be) {
+        be.lastStep = level.getGameTime() - be.lastEffects < EFFECT_INTERVAL ? 2 : 1;
+        be.visualTicks = (be.visualTicks + be.lastStep) % 160;
+    }
+
+    public float animationTicks(float partialTicks) {
+        return visualTicks + partialTicks * lastStep;
+    }
+
+    public float productionPulse(float partialTicks) {
+        if (level == null) return 0;
+        float elapsed = level.getGameTime() - lastEffects + partialTicks;
+        return elapsed < 0 || elapsed >= EFFECT_INTERVAL ? 0 : 1 - elapsed / EFFECT_INTERVAL;
+    }
+
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition, worldPosition.offset(1, 2, 1));
     }
 }

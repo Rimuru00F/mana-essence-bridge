@@ -1,6 +1,56 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "manaessencebridge:block/brookbell"
+  "parent": "manaessencebridge:block/brookbell_whole",
+  "display": {
+    "gui": {
+      "rotation": [
+        19,
+        29,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        8,
+        -35,
+        0
+      ],
+      "translation": [
+        -1,
+        4.9,
+        -2.5
+      ],
+      "scale": [
+        0.49,
+        0.49,
+        0.49
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        8,
+        -35,
+        0
+      ],
+      "translation": [
+        -1,
+        4.9,
+        -2.5
+      ],
+      "scale": [
+        0.49,
+        0.49,
+        0.49
+      ]
+    }
   }
 }

@@ -1,6 +1,12 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/block/expander_crystal.obj",
+  "flip-v": false,
+  "detectCullableFaces": false,
+  "ambientToFullbright": true,
+  "ambientocclusion": false,
   "textures": {
-    "all": "manaessencebridge:block/expander_crystal"
+    "particle": "manaessencebridge:block/expander_crystal"
   }
 }

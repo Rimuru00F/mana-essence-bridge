@@ -202,11 +202,11 @@ public class CatalystInteractionHandler {
         // иначе HUD у клиента не узнает о прокачке.
         ModNetwork.syncToTracking(world, pos, cap);
         PoolAutoPull.track(world, pos);
-        PoolThroughput.onTierChanged(player, cap);
 
         if (!player.isCreative()) {
             heldItem.shrink(1);
         }
+        PoolThroughput.onCatalystInstalled(player, target);
 
         world.playSound(null, pos, SoundEvents.BLOCK_ENCHANTMENT_TABLE_USE,
                 SoundCategory.BLOCKS, 1.0F, 1.0F + 0.1F * target.getLevel());
@@ -375,6 +375,7 @@ public class CatalystInteractionHandler {
             }
         }
 
+        SiphonParticles.switched(world, pos, enabled);
         world.playSound(null, pos, SoundEvents.BLOCK_LEVER_CLICK, SoundCategory.BLOCKS, 0.5F, enabled ? 0.9F : 0.6F);
         if (!enabled) {
             status(player, TextFormatting.GRAY, "message.manaessencebridge.pull_off");
@@ -438,6 +439,7 @@ public class CatalystInteractionHandler {
         world.playSound(null, pos, SoundEvents.BLOCK_BEACON_DEACTIVATE,
                 SoundCategory.BLOCKS, 0.8F, 1.3F);
         PoolEffects.burst(world, pos, current, 30, 0.4);
+        ResonanceParticles.release(world, pos, player, current);
         status(player, TextFormatting.LIGHT_PURPLE, "message.manaessencebridge.tier_removed",
                 current.getLevel(), current.getDisplayName(), CatalystItem.format(cost));
     }

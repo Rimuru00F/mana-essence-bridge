@@ -11,6 +11,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.shapes.ISelectionContext;
+import net.minecraft.util.math.shapes.VoxelShape;
+import net.minecraft.util.math.shapes.VoxelShapes;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.TranslationTextComponent;
@@ -33,17 +36,37 @@ import java.util.Set;
  * соседние пулы пересчитать ёмкость (PoolCapacity.crystals).
  */
 public class ExpanderCrystalBlock extends Block {
+    private static final VoxelShape SHAPE = VoxelShapes.or(
+            makeCuboidShape(0, 0, 0, 16, 3, 16),
+            makeCuboidShape(2, 3, 2, 14, 12, 14),
+            makeCuboidShape(5, 12, 5, 11, 16, 11));
 
     /** Сколько кристаллов обходим, разыскивая пулы рядом с группой. */
     private static final int SEARCH_LIMIT = 128;
 
     public ExpanderCrystalBlock() {
         super(AbstractBlock.Properties.create(Material.ROCK, MaterialColor.LIGHT_BLUE)
+                .notSolid()
                 .hardnessAndResistance(1.5F, 6.0F)
                 .sound(SoundType.GLASS)
                 .setLightLevel(state -> 7)
                 .harvestTool(ToolType.PICKAXE)
                 .harvestLevel(0));
+    }
+
+    @Override
+    public VoxelShape getShape(BlockState state, IBlockReader world, BlockPos pos, ISelectionContext context) {
+        return SHAPE;
+    }
+
+    @Override
+    public boolean hasTileEntity(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public TileEntity createTileEntity(BlockState state, IBlockReader world) {
+        return new ExpanderCrystalBlockEntity();
     }
 
     @Override

@@ -12,5 +12,9 @@
   "output": {
     "item": "mysticalagriculture:prosperity_shard"
   },
-  "mana": 5000
+  "mana": 5000,
+  "catalyst": {
+    "type": "block",
+    "block": "botania:alchemy_catalyst"
+  }
 }

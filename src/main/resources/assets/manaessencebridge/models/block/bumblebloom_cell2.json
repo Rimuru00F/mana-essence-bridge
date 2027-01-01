@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/block/bumblebloom_cell2.obj",
+  "flip-v": false,
+  "detectCullableFaces": false,
+  "ambientToFullbright": true,
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "manaessencebridge:block/bumblebloom"
+  }
+}

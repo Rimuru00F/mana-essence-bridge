@@ -9,6 +9,8 @@ import vazkii.botania.api.mana.IManaPool;
 import vazkii.botania.api.mana.IThrottledPacket;
 import vazkii.botania.api.mana.spark.ISparkAttachable;
 
+import java.util.function.BiConsumer;
+
 /**
  * Ёмкость пула растёт с тиром: x2 за каждую ступень выше первой, до x16
  * на пятом.
@@ -55,15 +57,16 @@ public final class PoolCapacity {
      */
     public static int crystals(TileEntity te) {
         World world = te.getWorld();
-        if (world == null) {
-            return 0;
-        }
-        int max = BridgeConfig.expanderMaxCrystals();
+        return world == null ? 0 : visitCrystals(world, te.getPos(), BridgeConfig.expanderMaxCrystals(), null);
+    }
+
+    /** The renderer uses the same breadth-first order and limit as the capacity calculation. */
+    public static int visitCrystals(World world, BlockPos pool, int max, BiConsumer<BlockPos, Integer> visitor) {
         java.util.Set<BlockPos> seen = new java.util.HashSet<>();
         java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
-        seen.add(te.getPos());
-        queue.add(te.getPos());
-        int found = 0;
+        seen.add(pool);
+        queue.add(pool);
+        int found = 0, depth = 1, remaining = 1;
         while (!queue.isEmpty() && found < max) {
             BlockPos at = queue.poll();
             for (net.minecraft.util.Direction dir : net.minecraft.util.Direction.values()) {
@@ -73,7 +76,12 @@ public final class PoolCapacity {
                     continue;
                 }
                 found++;
+                if (visitor != null) visitor.accept(next, depth);
                 queue.add(next);
+            }
+            if (--remaining == 0) {
+                remaining = queue.size();
+                depth++;
             }
         }
         return found;

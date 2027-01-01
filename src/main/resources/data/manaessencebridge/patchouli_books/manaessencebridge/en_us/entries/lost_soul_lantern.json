@@ -1,0 +1,60 @@
+{
+  "name": "item.manaessencebridge.lost_soul_lantern",
+  "category": "manaessencebridge:bridge",
+  "icon": "manaessencebridge:lost_soul_lantern",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "text",
+      "text": "manaessencebridge.page.lantern_ritual"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "multiblock": {
+        "mapping": {
+          "0": "botania:mana_pool",
+          "L": "minecraft:soul_lantern",
+          "S": "minecraft:skeleton_skull"
+        },
+        "pattern": [
+          [
+            "LSL",
+            "S0S",
+            "LSL"
+          ]
+        ],
+        "symmetrical": true
+      },
+      "enable_visualize": true,
+      "text": "manaessencebridge.page.lantern_structure"
+    },
+    {
+      "type": "text",
+      "text": "manaessencebridge.page.lantern_offer"
+    },
+    {
+      "type": "text",
+      "text": "manaessencebridge.page.lantern_harvest"
+    },
+    {
+      "type": "text",
+      "text": "manaessencebridge.page.lantern_guard"
+    },
+    {
+      "type": "text",
+      "text": "manaessencebridge.page.lantern_step"
+    },
+    {
+      "type": "text",
+      "text": "manaessencebridge.page.lantern_storm"
+    },
+    {
+      "type": "text",
+      "text": "manaessencebridge.page.lantern_night"
+    },
+    {
+      "type": "text",
+      "text": "manaessencebridge.page.lantern_holiday"
+    }
+  ]
+}

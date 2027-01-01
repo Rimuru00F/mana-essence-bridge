@@ -49,6 +49,7 @@ public class EssenceCondenserBlock extends Block implements IWandable, IWandHUD 
 
     public EssenceCondenserBlock() {
         super(AbstractBlock.Properties.create(Material.ROCK, MaterialColor.QUARTZ)
+                .notSolid()
                 .hardnessAndResistance(2.0F, 10.0F)
                 .sound(SoundType.STONE)
                 .setRequiresTool()

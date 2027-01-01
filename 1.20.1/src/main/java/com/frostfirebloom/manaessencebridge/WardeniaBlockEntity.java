@@ -105,6 +105,7 @@ public class WardeniaBlockEntity extends FunctionalFlowerBlockEntity implements 
             level.sendParticles(ParticleTypes.POOF, shot.getX(), shot.getY(), shot.getZ(), 6, 0.1, 0.1, 0.1, 0.02);
             shot.discard();
             addMana(-cost);
+            flashShield();
             blocked++;
         }
     }
@@ -153,6 +154,7 @@ public class WardeniaBlockEntity extends FunctionalFlowerBlockEntity implements 
             }
             mob.hurtMarked = true;
             addMana(-BridgeConfig.wardeniaPushCost());
+            flashShield();
         }
     }
 
@@ -187,6 +189,7 @@ public class WardeniaBlockEntity extends FunctionalFlowerBlockEntity implements 
             BlockPos c = flower.getEffectivePos();
             if (Math.abs(farmland.getX() - c.getX()) <= RANGE && Math.abs(farmland.getZ() - c.getZ()) <= RANGE
                     && farmland.getY() >= c.getY() - flower.below() && farmland.getY() <= c.getY() + 1) {
+                flower.flashShield();
                 return true;
             }
         }
@@ -242,6 +245,7 @@ public class WardeniaBlockEntity extends FunctionalFlowerBlockEntity implements 
             if (flower.canGuard(level) && flower.inZone(at.x, at.y, at.z)) {
                 event.setCanceled(true);
                 flower.addMana(-BridgeConfig.wardeniaExplosionCost());
+                flower.flashShield();
                 level.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 30, 0.8, 0.8, 0.8, 0.05);
                 level.playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.FIRE_EXTINGUISH,
                         net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.8F);
@@ -265,6 +269,7 @@ public class WardeniaBlockEntity extends FunctionalFlowerBlockEntity implements 
                     && flower.inZone(e.getX(), e.getY(), e.getZ()));
             if (blocks || entities) {
                 flower.addMana(-BridgeConfig.wardeniaExplosionCost());
+                flower.flashShield();
             }
         }
     }
@@ -292,5 +297,29 @@ public class WardeniaBlockEntity extends FunctionalFlowerBlockEntity implements 
     @Override
     public RadiusDescriptor getRadius() {
         return RadiusDescriptor.Rectangle.square(getEffectivePos(), RANGE);
+    }
+
+    static final int GUARD_EVENT = 3;
+    public static final int GUARD_TICKS = 24;
+    private long lastSignal = -GUARD_TICKS;
+    private long guardedAt = -GUARD_TICKS;
+
+    private void flashShield() {
+        Level world = getLevel();
+        if (!(world instanceof ServerLevel)) return;
+        long now = world.getGameTime();
+        if (now - lastSignal < 5) return;
+        lastSignal = now;
+        world.blockEvent(getBlockPos(), getBlockState().getBlock(), GUARD_EVENT, 0);
+    }
+
+    void showShield() {
+        long now = getLevel().getGameTime();
+        // Keep an active shield open on successive hits.
+        guardedAt = now - guardedAt < GUARD_TICKS - 7 ? now - 4 : now;
+    }
+
+    public float guardAge(float partial) {
+        return getLevel().getGameTime() - guardedAt + partial;
     }
 }

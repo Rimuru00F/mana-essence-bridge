@@ -40,6 +40,21 @@ public class BoltbloomBlockEntity extends TileEntityGeneratingFlower implements 
     private static boolean spawningOwn;
 
     private long lastStrike = -COOLDOWN;
+    static final int ABSORB_EVENT = 1;
+    private long absorbedAt = -COOLDOWN;
+    private boolean stormVisible;
+
+    void showAbsorption() {
+        absorbedAt = getWorld().getGameTime();
+    }
+
+    public float absorptionAge(float partialTicks) {
+        return (getWorld().getGameTime() - absorbedAt) + partialTicks;
+    }
+
+    public boolean isStormVisible() {
+        return stormVisible;
+    }
 
     public BoltbloomBlockEntity() {
         super(ModBlocks.BOLTBLOOM_BE.get());
@@ -56,6 +71,9 @@ public class BoltbloomBlockEntity extends TileEntityGeneratingFlower implements 
     public void tickFlower() {
         super.tickFlower();
         World world = getWorld();
+        if (world != null && world.isRemote && (ticksExisted + getPos().hashCode()) % 10 == 0) {
+            stormVisible = world.isThundering() && underStorm(world, getEffectivePos());
+        }
         if (!(world instanceof ServerWorld)) {
             return;
         }
@@ -126,9 +144,10 @@ public class BoltbloomBlockEntity extends TileEntityGeneratingFlower implements 
         }
         addMana(gain);
         markDirty();
+        world.addBlockEvent(getPos(), getBlockState().getBlock(), ABSORB_EVENT, 0);
         BlockPos pos = getEffectivePos();
         world.spawnParticle(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5,
-                20, 0.3, 0.4, 0.3, 0.05);
+                6, 0.34, 0.33, 0.34, 0.035);
     }
 
     /** Молния появилась в мире - её чуют все молниецветы рядом. */

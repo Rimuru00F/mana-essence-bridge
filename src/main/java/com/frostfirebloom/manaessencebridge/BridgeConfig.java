@@ -39,6 +39,9 @@ public final class BridgeConfig {
         public final ForgeConfigSpec.BooleanValue hideLockedInJei;
         public final ForgeConfigSpec.BooleanValue showHud;
         public final ForgeConfigSpec.BooleanValue poolGlow;
+        public final ForgeConfigSpec.BooleanValue christmasPools;
+        public final ForgeConfigSpec.BooleanValue birthdayPools;
+        public final ForgeConfigSpec.BooleanValue halloweenPools;
         public final ForgeConfigSpec.BooleanValue animateFloatingFlowers;
         public final ForgeConfigSpec.BooleanValue privatePools;
         public final ForgeConfigSpec.BooleanValue keepManaOnBreak;
@@ -139,6 +142,17 @@ public final class BridgeConfig {
                     .comment("Faint tier-coloured sparks over upgraded pools, so their tier shows from afar.",
                             "Client-side only.")
                     .define("poolGlow", true);
+
+            christmasPools = builder
+                    .comment("Show Christmas decorations on Botania pools on December 24-25 and January 7.",
+                            "Client-side only. Independent of poolGlow.")
+                    .define("christmasPools", true);
+            birthdayPools = builder
+                    .comment("Show birthday decorations on Botania pools on October 17. Client-side only.")
+                    .define("birthdayPools", true);
+            halloweenPools = builder
+                    .comment("Show Halloween decorations on Botania pools on October 31. Client-side only.")
+                    .define("halloweenPools", true);
 
             animateFloatingFlowers = builder
                     .comment("Floating flowers of this mod slowly spin and bob, like Botania's.",
@@ -510,6 +524,30 @@ public final class BridgeConfig {
     public static boolean animateFloatingFlowers() {
         try {
             return COMMON.animateFloatingFlowers.get();
+        } catch (IllegalStateException e) {
+            return true;
+        }
+    }
+
+    public static boolean halloweenPools() {
+        try {
+            return COMMON.halloweenPools.get();
+        } catch (IllegalStateException e) {
+            return true;
+        }
+    }
+
+    public static boolean birthdayPools() {
+        try {
+            return COMMON.birthdayPools.get();
+        } catch (IllegalStateException e) {
+            return true;
+        }
+    }
+
+    public static boolean christmasPools() {
+        try {
+            return COMMON.christmasPools.get();
         } catch (IllegalStateException e) {
             return true;
         }

@@ -24,7 +24,8 @@ public class CatalystItem extends Item {
     public CatalystItem(EssenceTier tier) {
         super(new Item.Properties()
                 .group(tier != EssenceTier.INSANIUM || EssenceTier.agradditionsLoaded() ? ItemGroup.MISC : null)
-                .maxStackSize(16));
+                .maxStackSize(16)
+                .setISTER(() -> () -> new com.frostfirebloom.manaessencebridge.client.CatalystRenderer()));
         this.tier = tier;
     }
 

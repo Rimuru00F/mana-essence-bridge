@@ -25,6 +25,9 @@ import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
 import org.apache.commons.lang3.tuple.ImmutableTriple;
 import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.type.capability.ICurioItem;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import vazkii.botania.api.mana.ManaItemHandler;
 
 import javax.annotation.Nullable;
@@ -35,7 +38,7 @@ import java.util.List;
  * снаряды враждебных мобов, отталкивает самих мобов, отменяет их взрывы рядом
  * и не даёт вытоптать пашню. Мана - из колец и планшетов, по ценам цветка.
  */
-public class WardeniaBeltItem extends Item {
+public class WardeniaBeltItem extends Item implements ICurioItem {
 
     /** Снаряды гасятся на таком расстоянии от игрока. */
     private static final double SHOT_RANGE = 4;
@@ -46,6 +49,24 @@ public class WardeniaBeltItem extends Item {
 
     public WardeniaBeltItem() {
         super(new Item.Properties().maxStackSize(1).rarity(Rarity.UNCOMMON).group(ItemGroup.MISC));
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public boolean canRender(String identifier, int index, LivingEntity wearer, ItemStack stack) {
+        return wearer instanceof PlayerEntity && !wearer.isInvisible() && !wearer.isSpectator();
+    }
+
+    @Override
+    @OnlyIn(Dist.CLIENT)
+    public void render(String identifier, int index,
+                       com.mojang.blaze3d.matrix.MatrixStack matrices,
+                       net.minecraft.client.renderer.IRenderTypeBuffer buffers, int light,
+                       LivingEntity wearer, float limbSwing, float limbSwingAmount,
+                       float partialTicks, float ageInTicks, float netHeadYaw, float headPitch,
+                       ItemStack stack) {
+        com.frostfirebloom.manaessencebridge.client.WardeniaBeltRenderer.render(
+                matrices, buffers, light, wearer, stack);
     }
 
     @Override

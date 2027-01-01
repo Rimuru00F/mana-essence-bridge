@@ -1,7 +1,13 @@
 {
-  "parent": "minecraft:block/cross",
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/block/essentide.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "emissive_ambient": true,
+  "ambientocclusion": false,
   "textures": {
-    "cross": "manaessencebridge:block/essentide"
+    "particle": "manaessencebridge:block/essentide"
   },
   "render_type": "minecraft:cutout"
 }

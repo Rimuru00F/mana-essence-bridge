@@ -18,6 +18,16 @@ public class ReaperbloomBlockEntity extends TileEntityFunctionalFlower {
 
     private static final int DELAY = 20;
     private static final int COLOR = 0xC08A2E;
+    static final int HARVEST_EVENT = 2;
+    private long harvestedAt = -DELAY;
+
+    void showHarvest() {
+        harvestedAt = getWorld().getGameTime();
+    }
+
+    public float harvestAge(float partialTicks) {
+        return (getWorld().getGameTime() - harvestedAt) + partialTicks;
+    }
 
     public ReaperbloomBlockEntity() {
         super(ModBlocks.REAPERBLOOM_BE.get());
@@ -61,6 +71,7 @@ public class ReaperbloomBlockEntity extends TileEntityFunctionalFlower {
                     }
                     MysticalCrops.harvestAndReplant(server, pos, state);
                     addMana(-cost);
+                    server.addBlockEvent(getPos(), getBlockState().getBlock(), HARVEST_EVENT, 0);
                     server.spawnParticle(ParticleTypes.HAPPY_VILLAGER,
                             pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 5, 0.3, 0.2, 0.3, 0.0);
                     return; // одна культура за проход

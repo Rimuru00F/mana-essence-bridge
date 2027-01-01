@@ -145,6 +145,8 @@ public class ModItems {
         event.accept(CONDENSATION_LENS.get());
         event.accept(ESSENCE_MIRROR.get());
         event.accept(WARDENIA_BELT.get());
+        event.accept(ALFHEIM_SNOW_GLOBE.get());
+        event.accept(LOST_SOUL_LANTERN.get());
         event.accept(MANA_FERTILIZER.get());
         event.accept(GREATER_MANA_FERTILIZER.get());
         event.accept(ESSENCE_CONDENSER.get());
@@ -166,4 +168,10 @@ public class ModItems {
         event.accept(FLOATING_MELODIA.get());
         event.accept(FLOATING_BUMBLEBLOOM.get());
     }
+
+    public static final RegistryObject<Item> ALFHEIM_SNOW_GLOBE =
+            ITEMS.register("alfheim_snow_globe", SnowGlobeItem::new);
+
+    public static final RegistryObject<Item> LOST_SOUL_LANTERN =
+            ITEMS.register("lost_soul_lantern", SoulLanternItem::new);
 }

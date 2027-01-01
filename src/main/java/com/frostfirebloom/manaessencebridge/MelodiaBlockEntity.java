@@ -24,6 +24,12 @@ import java.util.WeakHashMap;
 public class MelodiaBlockEntity extends TileEntityGeneratingFlower implements FlowerStatus {
 
     public static final int RANGE = 4;
+    static final int NOTE_EVENT = 4;
+    static final int CHORD_EVENT = 5;
+    public static final int PULSE_TICKS = 12;
+    private long pulseStart = -PULSE_TICKS;
+    private final int[] pitches = new int[3];
+    private int pitchCount;
     private static final int REPEAT_PENALTY = 2;
     private static final int CHORD_BONUS = 2;
     private static final int HISTORY = 16;
@@ -79,6 +85,10 @@ public class MelodiaBlockEntity extends TileEntityGeneratingFlower implements Fl
             earned = 0;
         }
         boolean chord = now == lastTick && key != lastKey;
+        // The flower still responds to music when the buffer is full or the note earns no mana.
+        if (now != lastTick || chord) {
+            world.addBlockEvent(getPos(), getBlockState().getBlock(), chord ? CHORD_EVENT : NOTE_EVENT, pitch);
+        }
         streak = key == lastKey && now != lastTick ? streak + 1 : 0;
         history[historyPos] = key;
         historyPos = (historyPos + 1) % HISTORY;
@@ -103,6 +113,24 @@ public class MelodiaBlockEntity extends TileEntityGeneratingFlower implements Fl
         // count = 0: первая «скорость» задаёт цвет ноты, как у нотного блока
         world.spawnParticle(ParticleTypes.NOTE, pos.getX() + 0.5, pos.getY() + 0.9, pos.getZ() + 0.5,
                 0, pitch / 24.0, 0, 0, 1);
+    }
+
+    void showNote(int pitch, boolean chord) {
+        if (!chord) pitchCount = 0;
+        if (pitchCount < pitches.length) pitches[pitchCount++] = pitch;
+        pulseStart = getWorld().getGameTime();
+    }
+
+    public float pulseAge(float partial) {
+        return getWorld().getGameTime() - pulseStart + partial;
+    }
+
+    public boolean isChord() {
+        return pitchCount > 1;
+    }
+
+    public int pitch(int index) {
+        return pitches[index % Math.max(1, pitchCount)];
     }
 
     private int distinctNotes() {

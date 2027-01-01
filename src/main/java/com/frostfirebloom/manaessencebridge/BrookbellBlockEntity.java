@@ -25,6 +25,18 @@ import vazkii.botania.api.subtile.TileEntityGeneratingFlower;
 public class BrookbellBlockEntity extends TileEntityGeneratingFlower implements FlowerStatus {
 
     public static final int RANGE = 3;
+    static final int RIPPLE_EVENT = 6;
+    public static final int RIPPLE_TICKS = 18;
+    private int rippleTicks = RIPPLE_TICKS;
+
+    void showRipple() {
+        rippleTicks = 0;
+    }
+
+    public float rippleAge(float partial) {
+        return rippleTicks + partial;
+    }
+
     /** Сколько маны цветок дал за последнюю секунду - для Jade/TOP. */
     private int lastGain;
     private static final int COLOR = 0x4A8FD6;
@@ -44,6 +56,8 @@ public class BrookbellBlockEntity extends TileEntityGeneratingFlower implements 
     @Override
     public void tickFlower() {
         super.tickFlower();
+        // Use elapsed client ticks so a world time correction cannot replay a ripple.
+        if (rippleTicks < RIPPLE_TICKS) rippleTicks++;
         World world = getWorld();
         if (!(world instanceof ServerWorld) || ticksExisted % 20 != 0) {
             return;
@@ -67,6 +81,7 @@ public class BrookbellBlockEntity extends TileEntityGeneratingFlower implements 
         if (gained > 0) {
             addMana(gained);
             markDirty();
+            server.addBlockEvent(getPos(), getBlockState().getBlock(), RIPPLE_EVENT, 0);
         }
     }
 

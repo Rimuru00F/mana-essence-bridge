@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/item/supremium_mana_catalyst_frame.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "emissive_ambient": true,
+  "ambientocclusion": false,
+  "gui_light": "front",
+  "textures": {
+    "particle": "manaessencebridge:item/supremium_mana_catalyst"
+  }
+}

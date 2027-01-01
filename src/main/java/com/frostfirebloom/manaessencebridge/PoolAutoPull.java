@@ -204,6 +204,7 @@ public class PoolAutoPull {
                 continue;
             }
 
+            boolean visualSent = false;
             for (int slot = 0; slot < inv.getSlots() && space > 0; slot++) {
                 ItemStack stack = inv.getStackInSlot(slot);
                 if (stack.isEmpty()) {
@@ -226,6 +227,10 @@ public class PoolAutoPull {
                 }
                 int mana = manaPer * taken.getCount();
                 pool.receiveMana(mana);
+                if (!visualSent) {
+                    SiphonParticles.transfer(world, pos, dir, taken);
+                    visualSent = true;
+                }
                 space -= mana;
                 pulled += mana;
                 items += taken.getCount();

@@ -1,6 +1,151 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/item/mana_ledger.obj",
+  "flip-v": false,
+  "detectCullableFaces": false,
+  "ambientToFullbright": true,
+  "ambientocclusion": false,
+  "gui_light": "front",
   "textures": {
-    "layer0": "manaessencebridge:item/mana_ledger"
+    "particle": "manaessencebridge:item/mana_ledger"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        -26,
+        -18
+      ],
+      "translation": [
+        0,
+        -0.2,
+        0
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.58,
+        0.58,
+        0.58
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        7
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        13,
+        -6,
+        -11
+      ],
+      "translation": [
+        -1.2,
+        3.83,
+        -2.4
+      ],
+      "scale": [
+        0.52,
+        0.52,
+        0.52
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        13,
+        -6,
+        -11
+      ],
+      "translation": [
+        -1.2,
+        3.83,
+        -2.4
+      ],
+      "scale": [
+        0.52,
+        0.52,
+        0.52
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -83,
+        42
+      ],
+      "translation": [
+        0,
+        3,
+        1
+      ],
+      "scale": [
+        0.77,
+        0.77,
+        0.77
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        -83,
+        42
+      ],
+      "translation": [
+        0,
+        3,
+        1
+      ],
+      "scale": [
+        0.77,
+        0.77,
+        0.77
+      ]
+    }
   }
 }

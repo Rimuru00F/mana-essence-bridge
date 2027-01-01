@@ -53,7 +53,8 @@ public class CondensationLensItem extends Item implements ILens {
             Direction.DOWN, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.UP};
 
     public CondensationLensItem() {
-        super(new Item.Properties().maxStackSize(1).group(ItemGroup.MISC));
+        super(new Item.Properties().maxStackSize(1).group(ItemGroup.MISC)
+                .setISTER(() -> () -> new com.frostfirebloom.manaessencebridge.client.CondensationLensRenderer()));
     }
 
     /** Настоящий всплеск долетел до пула: его мана идёт в эссенцию, а не в пул. */

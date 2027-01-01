@@ -1,3 +1,16 @@
 {
-  "parent": "manaessencebridge:block/floating_bumblebloom"
+  "parent": "minecraft:block/block",
+  "loader": "botania:floating_flower",
+  "flower": {
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "manaessencebridge:models/block/bumblebloom_whole.obj",
+    "flip-v": false,
+    "detectCullableFaces": false,
+    "ambientToFullbright": true,
+    "ambientocclusion": false,
+    "textures": {
+      "particle": "manaessencebridge:block/bumblebloom"
+    }
+  }
 }

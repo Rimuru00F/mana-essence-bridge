@@ -1,5 +1,7 @@
 package com.frostfirebloom.manaessencebridge.client;
 
+import com.frostfirebloom.manaessencebridge.*;
+
 import com.frostfirebloom.manaessencebridge.BridgeConfig;
 import com.frostfirebloom.manaessencebridge.ManaEssenceBridge;
 import com.frostfirebloom.manaessencebridge.ModBlocks;
@@ -68,8 +70,16 @@ public class ManaFlowerRenderer implements BlockEntityRenderer<SpecialFlowerBloc
         if (level == null) {
             return;
         }
-        if (flower.isFloating() && BridgeConfig.animateFloatingFlowers()) {
+        boolean floating = flower.isFloating() && BridgeConfig.animateFloatingFlowers();
+        if (floating) {
             renderFloating(flower, level, partialTick, pose, buffers, light, overlay);
+        } else {
+            renderCrown(flower, partialTick, pose, buffers, light, overlay);
+        }
+        if (flower instanceof EssentideBlockEntity essentide) {
+            EssentideRenderer.render(essentide, floating, partialTick, pose, buffers, light, overlay);
+        } else if (flower instanceof MysticarnationBlockEntity mysticarnation) {
+            MysticarnationRenderer.render(mysticarnation, floating, partialTick, pose, buffers, light, overlay);
         }
         if (radiusAvailable) {
             try {
@@ -100,6 +110,7 @@ public class ManaFlowerRenderer implements BlockEntityRenderer<SpecialFlowerBloc
             blocks.getModelRenderer().renderModel(pose.last(), buffers.getBuffer(RenderTypeHelper.getEntityRenderType(type, false)),
                     state, model, 1F, 1F, 1F, light, overlay, data, type);
         }
+        renderCrown(flower, partialTick, pose, buffers, light, overlay);
         pose.popPose();
     }
 
@@ -129,6 +140,32 @@ public class ManaFlowerRenderer implements BlockEntityRenderer<SpecialFlowerBloc
     private static void drawRadius(SpecialFlowerBlockEntity flower, PoseStack pose, MultiBufferSource buffers, RadiusDescriptor radius) {
         if (radius != null) {
             SpecialFlowerBlockEntityRenderer.renderRadius(flower, pose, buffers, radius);
+        }
+    }
+
+    static void moveIsland(PoseStack ms, BlockPos pos, Level world, float partialTicks) {
+        double t = world.getGameTime() + partialTicks + Math.floorMod(pos.hashCode(), 1000);
+        ms.translate(0.5, 0, 0.5);
+        ms.mulPose(Axis.YP.rotationDegrees((float) -t * 0.5F));
+        ms.translate(-0.5, Math.sin(t * 0.05) * 0.1, 0.5);
+        ms.mulPose(Axis.XP.rotationDegrees(4F * (float) Math.sin(t * 0.04)));
+        ms.mulPose(Axis.YP.rotationDegrees(90F));
+    }
+
+    private static void renderCrown(SpecialFlowerBlockEntity flower, float partialTicks, PoseStack ms,
+                                    MultiBufferSource buffers, int light, int overlay) {
+        if (flower instanceof BoltbloomBlockEntity) {
+            BoltbloomRenderer.render((BoltbloomBlockEntity) flower, partialTicks, ms, buffers, light, overlay);
+        } else if (flower instanceof ReaperbloomBlockEntity) {
+            ReaperbloomRenderer.render((ReaperbloomBlockEntity) flower, partialTicks, ms, buffers, light, overlay);
+        } else if (flower instanceof WardeniaBlockEntity) {
+            WardeniaRenderer.render((WardeniaBlockEntity) flower, partialTicks, ms, buffers, light, overlay);
+        } else if (flower instanceof MelodiaBlockEntity) {
+            MelodiaRenderer.render((MelodiaBlockEntity) flower, partialTicks, ms, buffers, light, overlay);
+        } else if (flower instanceof BrookbellBlockEntity) {
+            BrookbellRenderer.render((BrookbellBlockEntity) flower, partialTicks, ms, buffers, light, overlay);
+        } else if (flower instanceof BumblebloomBlockEntity) {
+            BumblebloomRenderer.render((BumblebloomBlockEntity) flower, partialTicks, ms, buffers, light, overlay);
         }
     }
 }

@@ -56,6 +56,7 @@ public class ReaperbloomBlockEntity extends FunctionalFlowerBlockEntity {
                     }
                     MysticalCrops.harvestAndReplant(server, pos, state);
                     addMana(-cost);
+                    server.blockEvent(getBlockPos(), getBlockState().getBlock(), HARVEST_EVENT, 0);
                     server.sendParticles(ParticleTypes.HAPPY_VILLAGER,
                             pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 5, 0.3, 0.2, 0.3, 0.0);
                     return; // одна культура за проход
@@ -77,5 +78,16 @@ public class ReaperbloomBlockEntity extends FunctionalFlowerBlockEntity {
     @Override
     public RadiusDescriptor getRadius() {
         return RadiusDescriptor.Rectangle.square(getEffectivePos(), BridgeConfig.reaperbloomRange());
+    }
+
+    static final int HARVEST_EVENT = 2;
+    private long harvestedAt = -DELAY;
+
+    void showHarvest() {
+        harvestedAt = getLevel().getGameTime();
+    }
+
+    public float harvestAge(float partialTicks) {
+        return (getLevel().getGameTime() - harvestedAt) + partialTicks;
     }
 }

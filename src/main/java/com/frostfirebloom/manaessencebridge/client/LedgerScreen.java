@@ -10,6 +10,7 @@ import net.minecraft.client.gui.widget.button.Button;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.entity.player.ClientPlayerEntity;
 import net.minecraft.util.IReorderingProcessor;
+import net.minecraft.util.Util;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.TextFormatting;
@@ -53,6 +54,8 @@ public class LedgerScreen extends Screen {
     private int visible = MAX_VISIBLE;
     private int panelH;
     private int top;
+    private final long openedAt = Util.milliTime();
+    private long sortedAt = openedAt - 1000;
 
     public LedgerScreen(List<LedgerPacket.Row> rows) {
         super(new TranslationTextComponent("gui.manaessencebridge.ledger.title"));
@@ -81,6 +84,10 @@ public class LedgerScreen extends Screen {
     }
 
     private void setSort(int mode) {
+        long now = Util.milliTime();
+        if (now - sortedAt >= 540) {
+            sortedAt = Math.max(now, openedAt + 760);
+        }
         sort = mode;
         scroll = 0;
         resort();
@@ -146,6 +153,18 @@ public class LedgerScreen extends Screen {
         renderBackground(pose);
         fill(pose, left - 1, top - 1, left + PANEL_W + 1, top + panelH + 1, BORDER);
         fill(pose, left, top, left + PANEL_W, top + panelH, BG);
+        long now = Util.milliTime();
+        float age = (now - openedAt) / 1000F;
+        float sinceSort = (now - sortedAt) / 1000F;
+        if (rows.isEmpty() && panelH >= 200) {
+            LedgerRenderer.render(pose, width / 2, top + (panelH + 88) / 2,
+                    Math.min(128, panelH - 112), age, sinceSort);
+        } else if (left >= 88) {
+            LedgerRenderer.render(pose, left / 2, height / 2,
+                    Math.min(128, (left - 16) * 2 / 3), age, sinceSort);
+        } else {
+            LedgerRenderer.render(pose, left + 30, top + 26, 19, age, sinceSort);
+        }
         font.drawText(pose, title, left + 8, top + 6, TEXT);
         String count = new TranslationTextComponent("gui.manaessencebridge.ledger.count", rows.size()).getString();
         font.drawString(pose, count, left + PANEL_W - 8 - font.getStringWidth(count), top + 6, TEXT_DIM);

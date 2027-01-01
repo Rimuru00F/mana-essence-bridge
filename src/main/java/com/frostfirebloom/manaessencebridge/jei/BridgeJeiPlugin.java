@@ -11,6 +11,7 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.runtime.IIngredientManager;
 import mezz.jei.api.runtime.IJeiRuntime;
 import mezz.jei.api.constants.VanillaTypes;
 import com.frostfirebloom.manaessencebridge.client.ClientGates;
@@ -74,6 +75,13 @@ public class BridgeJeiPlugin implements IModPlugin {
                 "jei.manaessencebridge.birthday_cake.2",
                 "jei.manaessencebridge.birthday_cake.3",
                 "jei.manaessencebridge.birthday_cake.4");
+        ItemStack globe = new ItemStack(ModItems.ALFHEIM_SNOW_GLOBE.get());
+        registration.addIngredientInfo(globe, VanillaTypes.ITEM, "jei.manaessencebridge.globe.ritual");
+        registration.addIngredientInfo(globe, VanillaTypes.ITEM, "jei.manaessencebridge.globe.powers");
+        ItemStack lantern = new ItemStack(ModItems.LOST_SOUL_LANTERN.get());
+        for (String page : new String[]{"ritual", "powers", "night"}) {
+            registration.addIngredientInfo(lantern, VanillaTypes.ITEM, "jei.manaessencebridge.lantern." + page);
+        }
     }
 
     private static IJeiRuntime runtime;
@@ -107,7 +115,7 @@ public class BridgeJeiPlugin implements IModPlugin {
                 continue; // тир без гейта виден всегда
             }
 
-            boolean locked = !ClientGates.isTierUnlocked(tier.getLevel());
+            boolean locked = !tier.isEnabled() || !ClientGates.isTierUnlocked(tier.getLevel());
             boolean alreadyHidden = hidden.contains(tier.getLevel());
             if (locked == alreadyHidden) {
                 continue;
@@ -115,13 +123,17 @@ public class BridgeJeiPlugin implements IModPlugin {
 
             ItemStack stack = new ItemStack(ModItems.getCatalyst(tier).get());
             try {
+                IIngredientManager ingredients = runtime.getIngredientManager();
                 if (locked) {
-                    runtime.getIngredientManager()
-                            .removeIngredientsAtRuntime(VanillaTypes.ITEM, Collections.singletonList(stack));
+                    // Без Mystical Agradditions Insanium уже отсутствует в JEI.
+                    // Возвращать при открытии тира можно только то, что скрыли сами.
+                    if (!ingredients.getAllIngredients(VanillaTypes.ITEM).contains(stack)) {
+                        continue;
+                    }
+                    ingredients.removeIngredientsAtRuntime(VanillaTypes.ITEM, Collections.singletonList(stack));
                     hidden.add(tier.getLevel());
                 } else {
-                    runtime.getIngredientManager()
-                            .addIngredientsAtRuntime(VanillaTypes.ITEM, Collections.singletonList(stack));
+                    ingredients.addIngredientsAtRuntime(VanillaTypes.ITEM, Collections.singletonList(stack));
                     hidden.remove(tier.getLevel());
                 }
             } catch (RuntimeException e) {

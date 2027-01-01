@@ -14,6 +14,7 @@
     },
     {
       "type": "crafting",
+      "text": "manaessencebridge.page.essence_siphon_colors",
       "recipe": "manaessencebridge:essence_siphon"
     }
   ]

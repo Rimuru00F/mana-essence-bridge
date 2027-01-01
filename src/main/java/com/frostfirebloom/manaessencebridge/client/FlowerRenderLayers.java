@@ -17,6 +17,7 @@ public final class FlowerRenderLayers {
 
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            RenderTypeLookup.setRenderLayer(ModBlocks.BIRTHDAY_CAKE.get(), RenderType.getCutout());
             RenderTypeLookup.setRenderLayer(ModBlocks.MYSTICARNATION.get(), RenderType.getCutout());
             RenderTypeLookup.setRenderLayer(ModBlocks.REAPERBLOOM.get(), RenderType.getCutout());
             RenderTypeLookup.setRenderLayer(ModBlocks.WARDENIA.get(), RenderType.getCutout());
@@ -35,6 +36,7 @@ public final class FlowerRenderLayers {
             RenderTypeLookup.setRenderLayer(ModBlocks.FLOATING_BUMBLEBLOOM.get(), RenderType.getCutout());
             // Эссенция, парящая над конденсатором
             ClientRegistry.bindTileEntityRenderer(ModBlocks.ESSENCE_CONDENSER_BE.get(), CondenserRenderer::new);
+            ClientRegistry.bindTileEntityRenderer(ModBlocks.EXPANDER_CRYSTAL_BE.get(), ExpanderRenderer::new);
             // Покачивание парящих цветков и радиус под моноклем
             ClientRegistry.bindTileEntityRenderer(ModBlocks.MYSTICARNATION_BE.get(), ManaFlowerRenderer::new);
             ClientRegistry.bindTileEntityRenderer(ModBlocks.REAPERBLOOM_BE.get(), ManaFlowerRenderer::new);

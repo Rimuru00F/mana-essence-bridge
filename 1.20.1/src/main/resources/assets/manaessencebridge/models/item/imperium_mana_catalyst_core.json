@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/item/imperium_mana_catalyst_core.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "emissive_ambient": true,
+  "ambientocclusion": false,
+  "gui_light": "front",
+  "textures": {
+    "particle": "manaessencebridge:item/imperium_mana_catalyst"
+  }
+}

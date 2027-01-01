@@ -1,7 +1,13 @@
 {
-  "parent": "minecraft:block/cross",
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/block/brookbell.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "emissive_ambient": true,
+  "ambientocclusion": false,
   "textures": {
-    "cross": "manaessencebridge:block/brookbell"
+    "particle": "manaessencebridge:block/brookbell"
   },
   "render_type": "minecraft:cutout"
 }

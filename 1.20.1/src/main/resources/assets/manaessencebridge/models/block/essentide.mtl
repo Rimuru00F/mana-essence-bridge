@@ -1,0 +1,9 @@
+newmtl petal
+Kd 1 1 1
+Ka 0 0 0
+map_Kd manaessencebridge:block/essentide_atlas
+
+newmtl luminous
+Kd 1 1 1
+Ka 1 1 1
+map_Kd manaessencebridge:block/essentide_atlas

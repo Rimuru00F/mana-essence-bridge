@@ -42,3 +42,11 @@ test-mods-1.19.2/
 
 # Чужие моды для локального теста 1.18.2 - не часть проекта
 test-mods-1.18.2/
+
+# Local artwork, screenshots and publishing materials
+/branding/
+/.codex-attachments/
+/logo.png
+/CHANGELOG-*-ru.md
+/curseforge-*.md
+/audit-*.log

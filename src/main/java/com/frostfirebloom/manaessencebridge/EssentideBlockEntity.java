@@ -8,6 +8,7 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 import vazkii.botania.api.subtile.RadiusDescriptor;
@@ -34,8 +35,24 @@ public class EssentideBlockEntity extends TileEntityGeneratingFlower implements 
     private static final int MANA_PER_TICK = 10;
     private static final int COLOR = 0x55C5C1;
     private static final String TAG_COOLDOWN = "cooldown";
+    private static final String TAG_SOURCE = "essentideSource";
 
     private int cooldown;
+    private Vector3d pendingSource;
+    private Vector3d absorptionSource = Vector3d.ZERO;
+    private long absorbedAt = -20;
+
+    public float absorptionAge(float partialTicks) {
+        return (getWorld().getGameTime() - absorbedAt) + partialTicks;
+    }
+
+    public Vector3d absorptionSource() {
+        return absorptionSource;
+    }
+
+    public boolean isDigesting() {
+        return cooldown > 0;
+    }
 
     public EssentideBlockEntity() {
         super(ModBlocks.ESSENTIDE_BE.get());
@@ -63,6 +80,9 @@ public class EssentideBlockEntity extends TileEntityGeneratingFlower implements 
     public void tickFlower() {
         super.tickFlower();
         World world = getWorld();
+        if (world != null && world.isRemote && cooldown > 0) {
+            --cooldown;
+        }
         if (!(world instanceof ServerWorld)) {
             return;
         }
@@ -93,6 +113,13 @@ public class EssentideBlockEntity extends TileEntityGeneratingFlower implements 
             addMana(mana);
             cooldown = Math.max(1, mana / MANA_PER_TICK);
             markDirty();
+            // Include the pickup position only in this update, never replay it on chunk load.
+            pendingSource = item.getPositionVec().add(0, .2, 0);
+            try {
+                sync();
+            } finally {
+                pendingSource = null;
+            }
             server.spawnParticle(ParticleTypes.HAPPY_VILLAGER,
                     item.getPosX(), item.getPosY() + 0.2, item.getPosZ(), 6, 0.15, 0.15, 0.15, 0.0);
             server.playSound(null, center, SoundEvents.ENTITY_GENERIC_EAT, SoundCategory.BLOCKS, 0.4F, 1.4F);
@@ -104,12 +131,24 @@ public class EssentideBlockEntity extends TileEntityGeneratingFlower implements 
     public void writeToPacketNBT(CompoundNBT tag) {
         super.writeToPacketNBT(tag);
         tag.putInt(TAG_COOLDOWN, cooldown);
+        if (pendingSource != null) {
+            CompoundNBT source = new CompoundNBT();
+            source.putDouble("x", pendingSource.x);
+            source.putDouble("y", pendingSource.y);
+            source.putDouble("z", pendingSource.z);
+            tag.put(TAG_SOURCE, source);
+        }
     }
 
     @Override
     public void readFromPacketNBT(CompoundNBT tag) {
         super.readFromPacketNBT(tag);
         cooldown = tag.getInt(TAG_COOLDOWN);
+        if (getWorld() != null && getWorld().isRemote && tag.contains(TAG_SOURCE)) {
+            CompoundNBT source = tag.getCompound(TAG_SOURCE);
+            absorptionSource = new Vector3d(source.getDouble("x"), source.getDouble("y"), source.getDouble("z"));
+            absorbedAt = getWorld().getGameTime();
+        }
     }
 
     /** Состояние для Jade и TOP. */

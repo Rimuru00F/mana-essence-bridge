@@ -17,6 +17,7 @@ import net.minecraft.util.Direction;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.TranslationTextComponent;
@@ -78,6 +79,9 @@ public class EssenceCondenserBlockEntity extends TileEntity implements ITickable
     private int filterTier = 0;
     private int reserve = 0;
     private long lastEffects = -EFFECT_INTERVAL;
+    // Client animation only. Keep the rotation continuous when production starts or stops.
+    private int visualTicks;
+    private int lastStep = 1;
     private ItemStack buffer = ItemStack.EMPTY;
     @Nullable
     private BlockPos boundPool;
@@ -96,7 +100,12 @@ public class EssenceCondenserBlockEntity extends TileEntity implements ITickable
 
     @Override
     public void tick() {
-        if (world == null || world.isRemote) {
+        if (world == null) {
+            return;
+        }
+        if (world.isRemote) {
+            lastStep = world.getGameTime() - lastEffects < EFFECT_INTERVAL ? 2 : 1;
+            visualTicks = (visualTicks + lastStep) % 160;
             return;
         }
         if (world.isBlockPowered(pos)) {
@@ -187,6 +196,21 @@ public class EssenceCondenserBlockEntity extends TileEntity implements ITickable
     /** Что сейчас лежит внутри - клиент рисует это над конденсатором. */
     public ItemStack getDisplayedStack() {
         return buffer;
+    }
+
+    public float animationTicks(float partialTicks) {
+        return visualTicks + partialTicks * lastStep;
+    }
+
+    public float productionPulse(float partialTicks) {
+        if (world == null) return 0;
+        float elapsed = world.getGameTime() - lastEffects + partialTicks;
+        return elapsed < 0 || elapsed >= EFFECT_INTERVAL ? 0 : 1 - elapsed / EFFECT_INTERVAL;
+    }
+
+    @Override
+    public AxisAlignedBB getRenderBoundingBox() {
+        return new AxisAlignedBB(pos, pos.add(1, 2, 1));
     }
 
     /**
@@ -496,7 +520,10 @@ public class EssenceCondenserBlockEntity extends TileEntity implements ITickable
     /** В 1.16.5 read() берёт координаты из тега, поэтому шлём полный тег, а не выборку. */
     @Override
     public CompoundNBT getUpdateTag() {
-        return write(new CompoundNBT());
+        CompoundNBT tag = write(new CompoundNBT());
+        // Also reaches clients when a hopper takes the whole output in the same tick.
+        tag.putLong("lastCondenseEffect", lastEffects);
+        return tag;
     }
 
     @Nullable
@@ -507,7 +534,9 @@ public class EssenceCondenserBlockEntity extends TileEntity implements ITickable
 
     @Override
     public void onDataPacket(NetworkManager net, SUpdateTileEntityPacket packet) {
-        read(getBlockState(), packet.getNbtCompound());
+        CompoundNBT tag = packet.getNbtCompound();
+        read(getBlockState(), tag);
+        lastEffects = tag.getLong("lastCondenseEffect");
     }
 
     // --- трубы и воронки: только забирать ----------------------------------

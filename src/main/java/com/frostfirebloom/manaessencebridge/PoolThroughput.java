@@ -9,6 +9,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 import javax.annotation.Nullable;
+import java.util.Locale;
 import java.util.UUID;
 
 /**
@@ -66,17 +67,24 @@ public final class PoolThroughput {
     public static void recheck(ServerPlayerEntity player, InferiumCatalystCapability cap, int poolMana) {
         if (cap.getOwner() != null && cap.getOwner().equals(player.getUniqueID())) {
             checkThresholds(player, cap.getProcessed());
-            if (cap.getTier() >= EssenceTier.SUPREMIUM.getLevel()) {
-                award(player, FULL_POOL);
-            }
             checkBaron(player, poolMana);
         }
     }
 
-    /** Тир изменился руками игрока. */
-    public static void onTierChanged(PlayerEntity player, InferiumCatalystCapability cap) {
-        if (player instanceof ServerPlayerEntity && cap.getTier() >= EssenceTier.SUPREMIUM.getLevel()) {
-            award((ServerPlayerEntity) player, FULL_POOL);
+    /** Только после успешной установки, награду получает установивший катализатор. */
+    public static void onCatalystInstalled(PlayerEntity player, EssenceTier tier) {
+        if (!(player instanceof ServerPlayerEntity)) {
+            return;
+        }
+        ServerPlayerEntity installer = (ServerPlayerEntity) player;
+        // Сохраняем старые ключи прогресса, кроме ошибочного критерия Insanium из 4.0.
+        if (tier == EssenceTier.INFERIUM) {
+            award(installer, "root", "has_catalyst");
+        }
+        String advancement = "tier_" + tier.getLevel() + "_" + tier.name().toLowerCase(Locale.ROOT);
+        award(installer, advancement, tier == EssenceTier.INSANIUM ? "installed" : "has_catalyst");
+        if (tier == EssenceTier.SUPREMIUM) {
+            award(installer, FULL_POOL);
         }
     }
 

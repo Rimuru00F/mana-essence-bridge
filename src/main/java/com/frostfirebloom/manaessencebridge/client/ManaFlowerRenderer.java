@@ -1,6 +1,14 @@
 package com.frostfirebloom.manaessencebridge.client;
 
 import com.frostfirebloom.manaessencebridge.BridgeConfig;
+import com.frostfirebloom.manaessencebridge.BoltbloomBlockEntity;
+import com.frostfirebloom.manaessencebridge.ReaperbloomBlockEntity;
+import com.frostfirebloom.manaessencebridge.WardeniaBlockEntity;
+import com.frostfirebloom.manaessencebridge.MelodiaBlockEntity;
+import com.frostfirebloom.manaessencebridge.BrookbellBlockEntity;
+import com.frostfirebloom.manaessencebridge.BumblebloomBlockEntity;
+import com.frostfirebloom.manaessencebridge.EssentideBlockEntity;
+import com.frostfirebloom.manaessencebridge.MysticarnationBlockEntity;
 import com.frostfirebloom.manaessencebridge.ManaEssenceBridge;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import net.minecraft.block.BlockState;
@@ -54,8 +62,16 @@ public class ManaFlowerRenderer extends TileEntityRenderer<TileEntitySpecialFlow
         if (world == null) {
             return;
         }
-        if (flower.isFloating() && BridgeConfig.animateFloatingFlowers()) {
+        boolean floating = flower.isFloating() && BridgeConfig.animateFloatingFlowers();
+        if (floating) {
             renderFloating(flower, world, partialTicks, ms, buffers, light, overlay);
+        } else {
+            renderCrown(flower, partialTicks, ms, buffers, light, overlay);
+        }
+        if (flower instanceof EssentideBlockEntity) {
+            EssentideRenderer.render((EssentideBlockEntity) flower, floating, partialTicks, ms, buffers, light, overlay);
+        } else if (flower instanceof MysticarnationBlockEntity) {
+            MysticarnationRenderer.render((MysticarnationBlockEntity) flower, floating, partialTicks, ms, buffers, light, overlay);
         }
         if (radiusAvailable) {
             try {
@@ -67,24 +83,46 @@ public class ManaFlowerRenderer extends TileEntityRenderer<TileEntitySpecialFlow
         }
     }
 
-    private static void renderFloating(TileEntitySpecialFlower flower, World world, float partialTicks, MatrixStack ms,
-                                       IRenderTypeBuffer buffers, int light, int overlay) {
-        BlockState state = flower.getBlockState();
-        BlockPos pos = flower.getPos();
+    static void moveIsland(MatrixStack ms, BlockPos pos, World world, float partialTicks) {
         double t = world.getGameTime() + partialTicks + Math.floorMod(pos.hashCode(), 1000);
-        ms.push();
         ms.translate(0.5, 0, 0.5);
         ms.rotate(Vector3f.YP.rotationDegrees((float) -t * 0.5F));
         ms.translate(-0.5, Math.sin(t * 0.05) * 0.1, 0.5);
         ms.rotate(Vector3f.XP.rotationDegrees(4F * (float) Math.sin(t * 0.04)));
         ms.rotate(Vector3f.YP.rotationDegrees(90F));
+    }
+
+    private static void renderFloating(TileEntitySpecialFlower flower, World world, float partialTicks, MatrixStack ms,
+                                       IRenderTypeBuffer buffers, int light, int overlay) {
+        BlockState state = flower.getBlockState();
+        BlockPos pos = flower.getPos();
+        ms.push();
+        moveIsland(ms, pos, world, partialTicks);
         BlockRendererDispatcher blocks = Minecraft.getInstance().getBlockRendererDispatcher();
         IBakedModel model = blocks.getModelForState(state);
         // островок: загрузчик Botania берёт его тип из блок-сущности
         IModelData data = model.getModelData(world, pos, state, flower.getModelData());
         blocks.getBlockModelRenderer().renderModel(ms.getLast(), buffers.getBuffer(RenderTypeLookup.func_239220_a_(state, false)),
                 state, model, 1F, 1F, 1F, light, overlay, data);
+        renderCrown(flower, partialTicks, ms, buffers, light, overlay);
         ms.pop();
+    }
+
+    private static void renderCrown(TileEntitySpecialFlower flower, float partialTicks, MatrixStack ms,
+                                    IRenderTypeBuffer buffers, int light, int overlay) {
+        if (flower instanceof BoltbloomBlockEntity) {
+            BoltbloomRenderer.render((BoltbloomBlockEntity) flower, partialTicks, ms, buffers, light, overlay);
+        } else if (flower instanceof ReaperbloomBlockEntity) {
+            ReaperbloomRenderer.render((ReaperbloomBlockEntity) flower, partialTicks, ms, buffers, light, overlay);
+        } else if (flower instanceof WardeniaBlockEntity) {
+            WardeniaRenderer.render((WardeniaBlockEntity) flower, partialTicks, ms, buffers, light, overlay);
+        } else if (flower instanceof MelodiaBlockEntity) {
+            MelodiaRenderer.render((MelodiaBlockEntity) flower, partialTicks, ms, buffers, light, overlay);
+        } else if (flower instanceof BrookbellBlockEntity) {
+            BrookbellRenderer.render((BrookbellBlockEntity) flower, partialTicks, ms, buffers, light, overlay);
+        } else if (flower instanceof BumblebloomBlockEntity) {
+            BumblebloomRenderer.render((BumblebloomBlockEntity) flower, partialTicks, ms, buffers, light, overlay);
+        }
     }
 
     /** Как у цветков Botania: монокль надет, и игрок смотрит на цветок или привязывает его жезлом. */

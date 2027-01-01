@@ -55,6 +55,12 @@ public class ModItems {
     public static final RegistryObject<Item> WARDENIA_BELT =
             ITEMS.register("wardenia_belt", WardeniaBeltItem::new);
 
+    public static final RegistryObject<Item> ALFHEIM_SNOW_GLOBE =
+            ITEMS.register("alfheim_snow_globe", SnowGlobeItem::new);
+
+    public static final RegistryObject<Item> LOST_SOUL_LANTERN =
+            ITEMS.register("lost_soul_lantern", SoulLanternItem::new);
+
     /** Мана-удобрение: Fertilized Essence, настоянная в пуле. */
     public static final RegistryObject<Item> MANA_FERTILIZER =
             ITEMS.register("mana_fertilizer", ManaFertilizerItem::new);
