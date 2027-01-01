@@ -1,8 +1,13 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/block/essence_condenser.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "emissive_ambient": true,
+  "ambientocclusion": false,
   "textures": {
-    "top": "manaessencebridge:block/essence_condenser_top",
-    "bottom": "manaessencebridge:block/essence_condenser_bottom",
-    "side": "manaessencebridge:block/essence_condenser_side"
-  }
+    "particle": "manaessencebridge:block/essence_condenser_atlas"
+  },
+  "render_type": "minecraft:cutout"
 }

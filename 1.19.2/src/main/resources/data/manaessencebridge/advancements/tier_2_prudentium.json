@@ -17,16 +17,7 @@
   },
   "criteria": {
     "has_catalyst": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "manaessencebridge:prudentium_mana_catalyst"
-            ]
-          }
-        ]
-      }
+      "trigger": "minecraft:impossible"
     }
   }
 }

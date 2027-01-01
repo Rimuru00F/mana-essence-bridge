@@ -1,5 +1,7 @@
 package com.frostfirebloom.manaessencebridge;
 
+import net.minecraft.world.phys.shapes.*;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,14 +32,14 @@ import java.util.Set;
  * ничего не хранит и не тикает: при установке и поломке он только просит
  * соседние пулы пересчитать ёмкость (PoolCapacity.crystals).
  */
-public class ExpanderCrystalBlock extends Block {
+public class ExpanderCrystalBlock extends Block implements net.minecraft.world.level.block.EntityBlock {
 
     /** Сколько кристаллов обходим, разыскивая пулы рядом с группой. */
     private static final int SEARCH_LIMIT = 128;
 
     public ExpanderCrystalBlock() {
         super(BlockBehaviour.Properties.of(Material.AMETHYST, MaterialColor.COLOR_LIGHT_BLUE)
-                .strength(1.5F, 6.0F)
+                .noOcclusion().strength(1.5F, 6.0F)
                 .sound(SoundType.AMETHYST)
                 .lightLevel(state -> 7));
     }
@@ -100,5 +102,18 @@ public class ExpanderCrystalBlock extends Block {
                 BridgeConfig.expanderMaxCrystals()).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.manaessencebridge.expander_break")
                 .withStyle(ChatFormatting.DARK_GRAY));
+    }
+
+    private static final VoxelShape SHAPE = Shapes.or(
+            box(0, 0, 0, 16, 3, 16), box(2, 3, 2, 14, 12, 14), box(5, 12, 5, 11, 16, 11));
+
+    @Override
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return SHAPE;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new ExpanderCrystalBlockEntity(pos, state);
     }
 }

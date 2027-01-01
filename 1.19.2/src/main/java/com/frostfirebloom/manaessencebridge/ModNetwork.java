@@ -22,7 +22,7 @@ public final class ModNetwork {
     // "2" - в PoolTierPacket добавился оборот пула (версия 3),
     // "3" - флаг автозабора (версия 3.1).
     // "4" - окна Мана-гроссбуха и Зеркала эссенции (версия 4.0).
-    private static final String PROTOCOL_VERSION = "4";
+    private static final String PROTOCOL_VERSION = "5";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ManaEssenceBridge.MODID, "main"),
@@ -46,6 +46,9 @@ public final class ModNetwork {
                 MirrorActionPacket::encode, MirrorActionPacket::decode, MirrorActionPacket::handle);
         CHANNEL.registerMessage(5, ExchangePacket.class,
                 ExchangePacket::encode, ExchangePacket::decode, ExchangePacket::handle);
+        CHANNEL.registerMessage(6, LanternActionPacket.class,
+                LanternActionPacket::encode, LanternActionPacket::decode, LanternActionPacket::handle,
+                java.util.Optional.of(net.minecraftforge.network.NetworkDirection.PLAY_TO_SERVER));
     }
 
     /** Разослать состояние пула всем, кто видит этот чанк. */

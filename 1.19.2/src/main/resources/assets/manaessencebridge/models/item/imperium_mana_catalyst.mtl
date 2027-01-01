@@ -1,0 +1,9 @@
+newmtl stone
+Kd 1 1 1
+Ka 0 0 0
+map_Kd manaessencebridge:item/imperium_mana_catalyst_atlas
+
+newmtl light
+Kd 1 1 1
+Ka 1 1 1
+map_Kd manaessencebridge:item/imperium_mana_catalyst_atlas

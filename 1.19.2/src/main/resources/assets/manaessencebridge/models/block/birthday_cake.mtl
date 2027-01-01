@@ -1,0 +1,19 @@
+newmtl birthday_cake_atlas
+Kd 1 1 1
+Ka 0 0 0
+map_Kd manaessencebridge:block/birthday_cake_atlas
+
+newmtl birthday_cake_flame_0
+Kd 1 1 1
+Ka 1 1 1
+map_Kd manaessencebridge:block/birthday_cake_flame_0
+
+newmtl birthday_cake_flame_1
+Kd 1 1 1
+Ka 1 1 1
+map_Kd manaessencebridge:block/birthday_cake_flame_1
+
+newmtl birthday_cake_flame_2
+Kd 1 1 1
+Ka 1 1 1
+map_Kd manaessencebridge:block/birthday_cake_flame_2

@@ -1,3 +1,12 @@
 {
-  "parent": "manaessencebridge:block/essence_condenser"
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/block/essence_condenser_inventory.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "emissive_ambient": true,
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "manaessencebridge:block/essence_condenser_atlas"
+  }
 }
