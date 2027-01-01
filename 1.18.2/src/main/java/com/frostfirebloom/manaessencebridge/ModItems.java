@@ -126,4 +126,10 @@ public class ModItems {
 
     // В 1.19.2 вкладка креатива задаётся прямо в Item.Properties -
     // см. CatalystItem и ResonanceCrystalItem.
+
+    public static final RegistryObject<Item> ALFHEIM_SNOW_GLOBE =
+            ITEMS.register("alfheim_snow_globe", SnowGlobeItem::new);
+
+    public static final RegistryObject<Item> LOST_SOUL_LANTERN =
+            ITEMS.register("lost_soul_lantern", SoulLanternItem::new);
 }

@@ -46,6 +46,9 @@ public class LedgerScreen extends Screen {
     private static final String[] ARROWS = {"↑", "↗", "→", "↘", "↓", "↙", "←", "↖"};
 
     private final List<LedgerPacket.Row> rows;
+
+    private final long openedAt = net.minecraft.Util.getMillis();
+    private long sortedAt = openedAt - 1000;
     private int sort;
     private int scroll;
     private int left;
@@ -82,6 +85,10 @@ public class LedgerScreen extends Screen {
 
     private void setSort(int mode) {
         sort = mode;
+        long now = net.minecraft.Util.getMillis();
+        if (now - sortedAt >= 540) {
+            sortedAt = Math.max(now, openedAt + 760);
+        }
         scroll = 0;
         resort();
     }
@@ -150,6 +157,18 @@ public class LedgerScreen extends Screen {
         Component count = new TranslatableComponent("gui.manaessencebridge.ledger.count", rows.size());
         font.draw(pose, count, left + PANEL_W - 8 - font.width(count), top + 6, TEXT_DIM);
 
+        long now = net.minecraft.Util.getMillis();
+        float age = (now - openedAt) / 1000F;
+        float sinceSort = (now - sortedAt) / 1000F;
+        if (rows.isEmpty() && panelH >= 200) {
+            LedgerRenderer.render(pose, width / 2, top + (panelH + 88) / 2,
+                    Math.min(128, panelH - 112), age, sinceSort);
+        } else if (left >= 88) {
+            LedgerRenderer.render(pose, left / 2, height / 2,
+                    Math.min(128, (left - 16) * 2 / 3), age, sinceSort);
+        } else {
+            LedgerRenderer.render(pose, left + 30, top + 26, 19, age, sinceSort);
+        }
         if (rows.isEmpty()) {
             List<net.minecraft.util.FormattedCharSequence> lines = font.split(
                     new TranslatableComponent("message.manaessencebridge.ledger_empty"), PANEL_W - 24);

@@ -22,17 +22,8 @@
     "hidden": false
   },
   "criteria": {
-    "has_catalyst": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "manaessencebridge:insanium_mana_catalyst"
-            ]
-          }
-        ]
-      }
+    "installed": {
+      "trigger": "minecraft:impossible"
     }
   }
 }

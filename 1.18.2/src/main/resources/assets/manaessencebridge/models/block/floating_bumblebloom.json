@@ -2,10 +2,15 @@
   "parent": "minecraft:block/block",
   "loader": "botania:floating_flower",
   "flower": {
-    "parent": "botania:block/shapes/cross",
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "manaessencebridge:models/block/bumblebloom.obj",
+    "flip-v": false,
+    "detectCullableFaces": false,
+    "ambientToFullbright": true,
+    "ambientocclusion": false,
     "textures": {
-      "cross": "manaessencebridge:block/bumblebloom"
-    },
-    "render_type": "minecraft:cutout"
+      "particle": "manaessencebridge:block/bumblebloom"
+    }
   }
 }

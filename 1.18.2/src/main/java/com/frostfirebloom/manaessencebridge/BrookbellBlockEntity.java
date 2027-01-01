@@ -42,6 +42,7 @@ public class BrookbellBlockEntity extends TileEntityGeneratingFlower implements 
     @Override
     public void tickFlower() {
         super.tickFlower();
+        if (rippleTicks < RIPPLE_TICKS) rippleTicks++;
         Level level = getLevel();
         if (!(level instanceof ServerLevel) || ticksExisted % 20 != 0) {
             return;
@@ -65,6 +66,7 @@ public class BrookbellBlockEntity extends TileEntityGeneratingFlower implements 
         if (gained > 0) {
             addMana(gained);
             setChanged();
+            server.blockEvent(getBlockPos(), getBlockState().getBlock(), RIPPLE_EVENT, 0);
         }
     }
 
@@ -102,5 +104,17 @@ public class BrookbellBlockEntity extends TileEntityGeneratingFlower implements 
     @Override
     public RadiusDescriptor getRadius() {
         return RadiusDescriptor.Rectangle.square(getEffectivePos(), RANGE);
+    }
+
+    static final int RIPPLE_EVENT = 6;
+    public static final int RIPPLE_TICKS = 18;
+    private int rippleTicks = RIPPLE_TICKS;
+
+    void showRipple() {
+        rippleTicks = 0;
+    }
+
+    public float rippleAge(float partial) {
+        return rippleTicks + partial;
     }
 }

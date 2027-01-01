@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/item/lost_soul_lantern_light.obj",
+  "flip-v": false,
+  "detectCullableFaces": false,
+  "ambientToFullbright": true,
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "manaessencebridge:item/lost_soul_lantern_atlas"
+  }
+}

@@ -53,15 +53,15 @@ public final class PoolCapacity {
      */
     public static int crystals(BlockEntity te) {
         Level level = te.getLevel();
-        if (level == null) {
-            return 0;
-        }
-        int max = BridgeConfig.expanderMaxCrystals();
+        return level == null ? 0 : visitCrystals(level, te.getBlockPos(), BridgeConfig.expanderMaxCrystals(), null);
+    }
+
+    public static int visitCrystals(Level level, BlockPos pool, int max, java.util.function.BiConsumer<BlockPos, Integer> visitor) {
         java.util.Set<BlockPos> seen = new java.util.HashSet<>();
         java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
-        seen.add(te.getBlockPos());
-        queue.add(te.getBlockPos());
-        int found = 0;
+        seen.add(pool);
+        queue.add(pool);
+        int found = 0, depth = 1, remaining = 1;
         while (!queue.isEmpty() && found < max) {
             BlockPos at = queue.poll();
             for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
@@ -70,8 +70,13 @@ public final class PoolCapacity {
                         || !level.getBlockState(next).is(ModBlocks.EXPANDER_CRYSTAL.get())) {
                     continue;
                 }
+                if (visitor != null) visitor.accept(next, depth);
                 found++;
                 queue.add(next);
+            }
+            if (--remaining == 0) {
+                depth++;
+                remaining = queue.size();
             }
         }
         return found;

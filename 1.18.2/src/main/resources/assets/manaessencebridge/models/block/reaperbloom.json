@@ -1,7 +1,12 @@
 {
-  "parent": "minecraft:block/cross",
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "manaessencebridge:models/block/reaperbloom.obj",
+  "flip-v": false,
+  "detectCullableFaces": false,
+  "ambientToFullbright": true,
+  "ambientocclusion": false,
   "textures": {
-    "cross": "manaessencebridge:block/reaperbloom"
-  },
-  "render_type": "minecraft:cutout"
+    "particle": "manaessencebridge:block/reaperbloom"
+  }
 }

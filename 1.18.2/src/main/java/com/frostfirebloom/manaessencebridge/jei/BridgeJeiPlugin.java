@@ -75,6 +75,16 @@ public class BridgeJeiPlugin implements IModPlugin {
         registration.addRecipes(ManaConversionCategory.TYPE, recipes);
         registration.addRecipes(EssentideCategory.TYPE, essentideRecipes());
         // Торт не крафтится - по R/U в JEI показываем, откуда он и что делает.
+        registration.addItemStackInfo(new ItemStack(ModItems.ALFHEIM_SNOW_GLOBE.get()),
+                new net.minecraft.network.chat.TranslatableComponent("jei.manaessencebridge.globe.ritual"));
+        registration.addItemStackInfo(new ItemStack(ModItems.ALFHEIM_SNOW_GLOBE.get()),
+                new net.minecraft.network.chat.TranslatableComponent("jei.manaessencebridge.globe.powers"));
+        registration.addItemStackInfo(new ItemStack(ModItems.LOST_SOUL_LANTERN.get()),
+                new net.minecraft.network.chat.TranslatableComponent("jei.manaessencebridge.lantern.ritual"));
+        registration.addItemStackInfo(new ItemStack(ModItems.LOST_SOUL_LANTERN.get()),
+                new net.minecraft.network.chat.TranslatableComponent("jei.manaessencebridge.lantern.powers"));
+        registration.addItemStackInfo(new ItemStack(ModItems.LOST_SOUL_LANTERN.get()),
+                new net.minecraft.network.chat.TranslatableComponent("jei.manaessencebridge.lantern.night"));
         registration.addItemStackInfo(new ItemStack(ModItems.BIRTHDAY_CAKE.get()),
                 new net.minecraft.network.chat.TranslatableComponent("jei.manaessencebridge.birthday_cake.1"),
                 new net.minecraft.network.chat.TranslatableComponent("jei.manaessencebridge.birthday_cake.2"),
@@ -119,7 +129,7 @@ public class BridgeJeiPlugin implements IModPlugin {
                 continue; // тир без гейта виден всегда
             }
 
-            boolean locked = !ClientGates.isTierUnlocked(tier.getLevel());
+            boolean locked = !tier.isEnabled() || !ClientGates.isTierUnlocked(tier.getLevel());
             if (locked == hidden.contains(tier.getLevel())) {
                 continue;
             }
@@ -127,6 +137,9 @@ public class BridgeJeiPlugin implements IModPlugin {
             ItemStack stack = new ItemStack(ModItems.getCatalyst(tier).get());
             try {
                 if (locked) {
+                    boolean present = runtime.getIngredientManager().getAllIngredients(VanillaTypes.ITEM_STACK)
+                            .stream().anyMatch(item -> item.getItem() == stack.getItem());
+                    if (!present) continue;
                     runtime.getIngredientManager()
                             .removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, Collections.singletonList(stack));
                     hidden.add(tier.getLevel());

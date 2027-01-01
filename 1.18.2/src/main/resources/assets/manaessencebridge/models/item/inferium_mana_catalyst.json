@@ -1,6 +1,145 @@
 {
-  "parent": "item/generated",
+  "parent": "minecraft:builtin/entity",
+  "gui_light": "front",
   "textures": {
-    "layer0": "manaessencebridge:item/inferium_mana_catalyst"
+    "particle": "manaessencebridge:item/inferium_mana_catalyst"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        4,
+        -8,
+        -6
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.58,
+        0.58,
+        0.58
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        7
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        5,
+        -11,
+        -8
+      ],
+      "translation": [
+        -1.45,
+        4.65,
+        -2.52
+      ],
+      "scale": [
+        0.67,
+        0.67,
+        0.67
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        5,
+        -11,
+        -8
+      ],
+      "translation": [
+        -1.45,
+        4.65,
+        -2.52
+      ],
+      "scale": [
+        0.67,
+        0.67,
+        0.67
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -70,
+        8
+      ],
+      "translation": [
+        0,
+        3.8,
+        1
+      ],
+      "scale": [
+        0.76,
+        0.76,
+        0.76
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        -70,
+        8
+      ],
+      "translation": [
+        0,
+        3.8,
+        1
+      ],
+      "scale": [
+        0.76,
+        0.76,
+        0.76
+      ]
+    }
   }
 }

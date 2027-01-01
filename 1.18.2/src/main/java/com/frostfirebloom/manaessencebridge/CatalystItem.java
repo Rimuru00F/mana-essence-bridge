@@ -77,4 +77,17 @@ public class CatalystItem extends Item {
         }
         return sb.toString();
     }
+
+    @Override
+    public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.IItemRenderProperties> consumer) {
+        consumer.accept(new net.minecraftforge.client.IItemRenderProperties() {
+            private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getItemStackRenderer() {
+                if (renderer == null) renderer = new com.frostfirebloom.manaessencebridge.client.CatalystRenderer();
+                return renderer;
+            }
+        });
+    }
 }

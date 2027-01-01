@@ -54,6 +54,9 @@ public class BoltbloomBlockEntity extends TileEntityGeneratingFlower implements 
     @Override
     public void tickFlower() {
         super.tickFlower();
+        if (getLevel() != null && getLevel().isClientSide && (ticksExisted + getBlockPos().hashCode()) % 10 == 0) {
+            stormVisible = getLevel().isThundering() && underStorm(getLevel(), getEffectivePos());
+        }
         Level level = getLevel();
         if (!(level instanceof ServerLevel)) {
             return;
@@ -125,9 +128,10 @@ public class BoltbloomBlockEntity extends TileEntityGeneratingFlower implements 
         }
         addMana(gain);
         setChanged();
+        level.blockEvent(getBlockPos(), getBlockState().getBlock(), ABSORB_EVENT, 0);
         BlockPos pos = getEffectivePos();
         level.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5,
-                20, 0.3, 0.4, 0.3, 0.05);
+                6, 0.34, 0.33, 0.34, 0.035);
     }
 
     /** Молния появилась в мире - её чуют все молниецветы рядом. */
@@ -179,5 +183,21 @@ public class BoltbloomBlockEntity extends TileEntityGeneratingFlower implements 
     @Override
     public RadiusDescriptor getRadius() {
         return RadiusDescriptor.Rectangle.square(getEffectivePos(), RANGE);
+    }
+
+    static final int ABSORB_EVENT = 1;
+    private long absorbedAt = -COOLDOWN;
+    private boolean stormVisible;
+
+    void showAbsorption() {
+        absorbedAt = getLevel().getGameTime();
+    }
+
+    public float absorptionAge(float partialTicks) {
+        return (getLevel().getGameTime() - absorbedAt) + partialTicks;
+    }
+
+    public boolean isStormVisible() {
+        return stormVisible;
     }
 }

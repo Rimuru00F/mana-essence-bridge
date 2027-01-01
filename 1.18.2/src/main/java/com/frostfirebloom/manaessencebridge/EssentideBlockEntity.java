@@ -1,5 +1,8 @@
 package com.frostfirebloom.manaessencebridge;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.nbt.CompoundTag;
+
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -59,6 +62,7 @@ public class EssentideBlockEntity extends TileEntityGeneratingFlower implements 
     @Override
     public void tickFlower() {
         super.tickFlower();
+        if (getLevel() != null && getLevel().isClientSide && cooldown > 0) cooldown--;
         Level level = getLevel();
         if (!(level instanceof ServerLevel)) {
             return;
@@ -90,6 +94,12 @@ public class EssentideBlockEntity extends TileEntityGeneratingFlower implements 
             addMana(mana);
             cooldown = Math.max(1, mana / MANA_PER_TICK);
             setChanged();
+            pendingSource = item.position().add(0, .2, 0);
+            try {
+                sync();
+            } finally {
+                pendingSource = null;
+            }
             server.sendParticles(ParticleTypes.HAPPY_VILLAGER,
                     item.getX(), item.getY() + 0.2, item.getZ(), 6, 0.15, 0.15, 0.15, 0.0);
             server.playSound(null, center, SoundEvents.GENERIC_EAT, SoundSource.BLOCKS, 0.4F, 1.4F);
@@ -101,12 +111,24 @@ public class EssentideBlockEntity extends TileEntityGeneratingFlower implements 
     public void writeToPacketNBT(net.minecraft.nbt.CompoundTag tag) {
         super.writeToPacketNBT(tag);
         tag.putInt(TAG_COOLDOWN, cooldown);
+        if (pendingSource != null) {
+            CompoundTag source = new CompoundTag();
+            source.putDouble("x", pendingSource.x);
+            source.putDouble("y", pendingSource.y);
+            source.putDouble("z", pendingSource.z);
+            tag.put(TAG_SOURCE, source);
+        }
     }
 
     @Override
     public void readFromPacketNBT(net.minecraft.nbt.CompoundTag tag) {
         super.readFromPacketNBT(tag);
         cooldown = tag.getInt(TAG_COOLDOWN);
+        if (getLevel() != null && getLevel().isClientSide && tag.contains(TAG_SOURCE)) {
+            CompoundTag source = tag.getCompound(TAG_SOURCE);
+            absorptionSource = new Vec3(source.getDouble("x"), source.getDouble("y"), source.getDouble("z"));
+            absorbedAt = getLevel().getGameTime();
+        }
     }
 
     /** Состояние для Jade и TOP. */
@@ -130,5 +152,22 @@ public class EssentideBlockEntity extends TileEntityGeneratingFlower implements 
     @Override
     public RadiusDescriptor getRadius() {
         return RadiusDescriptor.Rectangle.square(getEffectivePos(), RANGE);
+    }
+
+    private static final String TAG_SOURCE = "essentideSource";
+    private Vec3 pendingSource;
+    private Vec3 absorptionSource = Vec3.ZERO;
+    private long absorbedAt = -20;
+
+    public float absorptionAge(float partialTicks) {
+        return (getLevel().getGameTime() - absorbedAt) + partialTicks;
+    }
+
+    public Vec3 absorptionSource() {
+        return absorptionSource;
+    }
+
+    public boolean isDigesting() {
+        return cooldown > 0;
     }
 }

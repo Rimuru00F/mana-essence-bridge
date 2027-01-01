@@ -38,7 +38,7 @@ public class EssenceCondenserBlock extends BaseEntityBlock {
 
     public EssenceCondenserBlock() {
         super(BlockBehaviour.Properties.of(Material.STONE, MaterialColor.QUARTZ)
-                .strength(2.0F, 10.0F)
+                .noOcclusion().strength(2.0F, 10.0F)
                 .sound(SoundType.STONE)
                 .requiresCorrectToolForDrops());
     }
@@ -59,8 +59,8 @@ public class EssenceCondenserBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        return level.isClientSide ? null
-                : createTickerHelper(type, ModBlocks.ESSENCE_CONDENSER_BE.get(), EssenceCondenserBlockEntity::serverTick);
+        return createTickerHelper(type, ModBlocks.ESSENCE_CONDENSER_BE.get(), level.isClientSide
+                ? EssenceCondenserBlockEntity::clientTick : EssenceCondenserBlockEntity::serverTick);
     }
 
     @Override

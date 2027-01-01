@@ -1,5 +1,7 @@
 package com.frostfirebloom.manaessencebridge;
 
+import net.minecraft.nbt.CompoundTag;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -74,6 +76,12 @@ public class MysticarnationBlockEntity extends TileEntityFunctionalFlower {
             state.randomTick(server, pos, random);
             if (server.getBlockState(pos) != state) {
                 addMana(-cost);
+                pendingTarget = pos;
+                try {
+                    sync();
+                } finally {
+                    pendingTarget = null;
+                }
                 server.sendParticles(ParticleTypes.HAPPY_VILLAGER,
                         pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 3, 0.3, 0.3, 0.3, 0.0);
             }
@@ -94,5 +102,39 @@ public class MysticarnationBlockEntity extends TileEntityFunctionalFlower {
     @Override
     public RadiusDescriptor getRadius() {
         return RadiusDescriptor.Rectangle.square(getEffectivePos(), BridgeConfig.mysticarnationRange());
+    }
+
+    private static final String GROWTH_TARGET = "mysticarnationTarget";
+    public static final int BLOOM_TICKS = 18;
+    public static final int WAVE_SLOTS = (BLOOM_TICKS + DELAY - 1) / DELAY;
+    private BlockPos pendingTarget;
+    private final BlockPos[] targets = new BlockPos[WAVE_SLOTS];
+    private final long[] starts = new long[WAVE_SLOTS];
+    private int nextWave;
+
+    public BlockPos growthTarget(int index) {
+        return targets[index];
+    }
+
+    public float growthAge(int index, float partialTicks) {
+        return targets[index] == null ? BLOOM_TICKS : getLevel().getGameTime() - starts[index] + partialTicks;
+    }
+
+    @Override
+    public void writeToPacketNBT(CompoundTag tag) {
+        super.writeToPacketNBT(tag);
+        if (pendingTarget != null) {
+            tag.putLong(GROWTH_TARGET, pendingTarget.asLong());
+        }
+    }
+
+    @Override
+    public void readFromPacketNBT(CompoundTag tag) {
+        super.readFromPacketNBT(tag);
+        if (getLevel() != null && getLevel().isClientSide && tag.contains(GROWTH_TARGET)) {
+            targets[nextWave] = BlockPos.of(tag.getLong(GROWTH_TARGET));
+            starts[nextWave] = getLevel().getGameTime();
+            nextWave = (nextWave + 1) % WAVE_SLOTS;
+        }
     }
 }

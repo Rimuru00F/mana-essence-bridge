@@ -77,6 +77,9 @@ public class MelodiaBlockEntity extends TileEntityGeneratingFlower implements Fl
             earned = 0;
         }
         boolean chord = now == lastTick && key != lastKey;
+        if (now != lastTick || chord) {
+            level.blockEvent(getBlockPos(), getBlockState().getBlock(), chord ? CHORD_EVENT : NOTE_EVENT, pitch);
+        }
         streak = key == lastKey && now != lastTick ? streak + 1 : 0;
         history[historyPos] = key;
         historyPos = (historyPos + 1) % HISTORY;
@@ -153,5 +156,29 @@ public class MelodiaBlockEntity extends TileEntityGeneratingFlower implements Fl
     @Override
     public RadiusDescriptor getRadius() {
         return RadiusDescriptor.Rectangle.square(getEffectivePos(), RANGE);
+    }
+
+    static final int NOTE_EVENT = 4;
+    static final int CHORD_EVENT = 5;
+    public static final int PULSE_TICKS = 12;
+    private long pulseStart = -PULSE_TICKS;
+    private final int[] pitches = new int[3];
+    private int pitchCount;
+    void showNote(int pitch, boolean chord) {
+        if (!chord) pitchCount = 0;
+        if (pitchCount < pitches.length) pitches[pitchCount++] = pitch;
+        pulseStart = getLevel().getGameTime();
+    }
+
+    public float pulseAge(float partial) {
+        return getLevel().getGameTime() - pulseStart + partial;
+    }
+
+    public boolean isChord() {
+        return pitchCount > 1;
+    }
+
+    public int pitch(int index) {
+        return pitches[index % Math.max(1, pitchCount)];
     }
 }

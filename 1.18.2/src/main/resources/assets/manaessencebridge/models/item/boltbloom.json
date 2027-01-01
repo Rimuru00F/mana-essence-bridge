@@ -1,6 +1,56 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "manaessencebridge:block/boltbloom"
+  "parent": "manaessencebridge:block/boltbloom_whole",
+  "display": {
+    "gui": {
+      "rotation": [
+        16,
+        32,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.99,
+        0.99,
+        0.99
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        8,
+        -35,
+        0
+      ],
+      "translation": [
+        -1,
+        5,
+        -2.5
+      ],
+      "scale": [
+        0.49,
+        0.49,
+        0.49
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        8,
+        -35,
+        0
+      ],
+      "translation": [
+        -1,
+        5,
+        -2.5
+      ],
+      "scale": [
+        0.49,
+        0.49,
+        0.49
+      ]
+    }
   }
 }

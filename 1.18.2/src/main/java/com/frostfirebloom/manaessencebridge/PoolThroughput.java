@@ -1,5 +1,7 @@
 package com.frostfirebloom.manaessencebridge;
 
+import java.util.Locale;
+
 import net.minecraft.advancements.Advancement;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -66,17 +68,24 @@ public final class PoolThroughput {
     public static void recheck(ServerPlayer player, InferiumCatalystCapability cap, int poolMana) {
         if (cap.getOwner() != null && cap.getOwner().equals(player.getUUID())) {
             checkThresholds(player, cap.getProcessed());
-            if (cap.getTier() >= EssenceTier.SUPREMIUM.getLevel()) {
-                award(player, FULL_POOL);
-            }
             checkBaron(player, poolMana);
         }
     }
 
     /** Тир изменился руками игрока. */
-    public static void onTierChanged(Player player, InferiumCatalystCapability cap) {
-        if (player instanceof ServerPlayer && cap.getTier() >= EssenceTier.SUPREMIUM.getLevel()) {
-            award((ServerPlayer) player, FULL_POOL);
+    public static void onCatalystInstalled(Player player, EssenceTier tier) {
+        if (!(player instanceof ServerPlayer)) {
+            return;
+        }
+        ServerPlayer installer = (ServerPlayer) player;
+        // Сохраняем старые ключи прогресса, кроме ошибочного критерия Insanium из 4.0.
+        if (tier == EssenceTier.INFERIUM) {
+            award(installer, "root", "has_catalyst");
+        }
+        String advancement = "tier_" + tier.getLevel() + "_" + tier.name().toLowerCase(Locale.ROOT);
+        award(installer, advancement, tier == EssenceTier.INSANIUM ? "installed" : "has_catalyst");
+        if (tier == EssenceTier.SUPREMIUM) {
+            award(installer, FULL_POOL);
         }
     }
 

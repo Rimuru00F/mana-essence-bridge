@@ -26,7 +26,7 @@ public final class FlowerRenderLayers {
                     ModBlocks.BROOKBELL, ModBlocks.BOLTBLOOM, ModBlocks.MELODIA, ModBlocks.BUMBLEBLOOM,
                     ModBlocks.FLOATING_MYSTICARNATION, ModBlocks.FLOATING_REAPERBLOOM, ModBlocks.FLOATING_WARDENIA,
                     ModBlocks.FLOATING_ESSENTIDE, ModBlocks.FLOATING_BROOKBELL, ModBlocks.FLOATING_BOLTBLOOM,
-                    ModBlocks.FLOATING_MELODIA, ModBlocks.FLOATING_BUMBLEBLOOM)) {
+                    ModBlocks.FLOATING_MELODIA, ModBlocks.FLOATING_BUMBLEBLOOM, ModBlocks.BIRTHDAY_CAKE)) {
                 ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout());
             }
         });

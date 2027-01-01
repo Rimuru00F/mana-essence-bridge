@@ -43,6 +43,15 @@ public class BumblebloomBlockEntity extends TileEntityGeneratingFlower implement
     public void tickFlower() {
         super.tickFlower();
         Level level = getLevel();
+        if (level != null && level.isClientSide) {
+            if (ticksExisted % 5 == 0) {
+                visitor = !level.getEntitiesOfClass(Bee.class, new AABB(getBlockPos()).inflate(2), Bee::isAlive).isEmpty();
+            }
+            previousOpening = opening;
+            opening = visitor ? Math.min(10, opening + 1) : Math.max(0, opening - 1);
+            if (bloomAge < BLOOM_TICKS) bloomAge++;
+            if (cooldown > 0) cooldown--;
+        }
         if (!(level instanceof ServerLevel)) {
             return;
         }
@@ -68,6 +77,13 @@ public class BumblebloomBlockEntity extends TileEntityGeneratingFlower implement
             }
             addMana(BridgeConfig.bumblebloomMana());
             cooldown = BridgeConfig.bumblebloomCooldownSeconds() * 20;
+            recoveryTicks = cooldown;
+            sendBloom = true;
+            try {
+                sync();
+            } finally {
+                sendBloom = false;
+            }
             setChanged();
             ((ServerLevel) level).sendParticles(ParticleTypes.FALLING_NECTAR,
                     self.getX() + 0.5, self.getY() + 0.6, self.getZ() + 0.5, 8, 0.25, 0.2, 0.25, 0.0);
@@ -78,12 +94,16 @@ public class BumblebloomBlockEntity extends TileEntityGeneratingFlower implement
     public void writeToPacketNBT(CompoundTag tag) {
         super.writeToPacketNBT(tag);
         tag.putInt(TAG_COOLDOWN, cooldown);
+        tag.putInt(TAG_RECOVERY, recoveryTicks);
+        if (sendBloom) tag.putBoolean("bloomFlash", true);
     }
 
     @Override
     public void readFromPacketNBT(CompoundTag tag) {
         super.readFromPacketNBT(tag);
         cooldown = tag.getInt(TAG_COOLDOWN);
+        recoveryTicks = tag.contains(TAG_RECOVERY) ? tag.getInt(TAG_RECOVERY) : BridgeConfig.bumblebloomCooldownSeconds() * 20;
+        if (tag.getBoolean("bloomFlash")) bloomAge = 0;
     }
 
     /** Буфер маны под настройки конфига. */
@@ -112,5 +132,27 @@ public class BumblebloomBlockEntity extends TileEntityGeneratingFlower implement
     @Override
     public RadiusDescriptor getRadius() {
         return RadiusDescriptor.Rectangle.square(getEffectivePos(), 2);
+    }
+
+    private static final String TAG_RECOVERY = "nectarRecovery";
+    public static final int BLOOM_TICKS = 30;
+    private int recoveryTicks;
+    private boolean sendBloom;
+    private int bloomAge = BLOOM_TICKS;
+    private boolean visitor;
+    private int opening;
+    private int previousOpening;
+    public float opening(float partial) {
+        return (previousOpening + (opening - previousOpening) * partial) / 10F;
+    }
+
+    public float bloomAge(float partial) {
+        return bloomAge + partial;
+    }
+
+    public float nectarLevel(float partial) {
+        if (cooldown <= 0 || recoveryTicks <= 0) return 1;
+        float refill = 1 - (cooldown - partial) / recoveryTicks;
+        return Math.max(refill, 1 - bloomAge(partial) / 7);
     }
 }

@@ -210,4 +210,17 @@ public class CondensationLensItem extends Item implements ILens {
         tooltip.add(new TranslatableComponent("tooltip.manaessencebridge.lens_use").withStyle(ChatFormatting.LIGHT_PURPLE));
         tooltip.add(new TranslatableComponent("tooltip.manaessencebridge.lens_what").withStyle(ChatFormatting.GRAY));
     }
+
+    @Override
+    public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.IItemRenderProperties> consumer) {
+        consumer.accept(new net.minecraftforge.client.IItemRenderProperties() {
+            private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getItemStackRenderer() {
+                if (renderer == null) renderer = new com.frostfirebloom.manaessencebridge.client.CondensationLensRenderer();
+                return renderer;
+            }
+        });
+    }
 }

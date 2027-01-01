@@ -201,7 +201,7 @@ public class CatalystInteractionHandler {
         // иначе HUD у клиента не узнает о прокачке.
         ModNetwork.syncToTracking(world, pos, cap);
         PoolAutoPull.track(world, pos);
-        PoolThroughput.onTierChanged(player, cap);
+        PoolThroughput.onCatalystInstalled(player, target);
 
         if (!player.isCreative()) {
             heldItem.shrink(1);
@@ -365,6 +365,7 @@ public class CatalystInteractionHandler {
 
         boolean enabled = !cap.isPullEnabled();
         cap.setPullEnabled(enabled);
+        SiphonParticles.switched(world, pos, enabled);
         te.setChanged();
         ModNetwork.syncToTracking(world, pos, cap);
         if (enabled) {
@@ -414,6 +415,7 @@ public class CatalystInteractionHandler {
 
         pool.receiveMana(-cost);
         cap.setTier(current.getLevel() - 1);
+        ResonanceParticles.release(world, pos, player, current);
         if (!cap.isUpgraded()) {
             // Чистый пул не помнит автозабор: иначе после новой прокачки
             // он внезапно начал бы тянуть из сундуков сам.

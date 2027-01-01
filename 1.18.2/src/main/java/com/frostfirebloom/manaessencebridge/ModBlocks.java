@@ -141,4 +141,9 @@ public final class ModBlocks {
 
     private ModBlocks() {
     }
+
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<ExpanderCrystalBlockEntity>> EXPANDER_CRYSTAL_BE =
+            BLOCK_ENTITIES.register("expander_crystal", () -> BlockEntityType.Builder
+                    .of(ExpanderCrystalBlockEntity::new, EXPANDER_CRYSTAL.get()).build(null));
 }

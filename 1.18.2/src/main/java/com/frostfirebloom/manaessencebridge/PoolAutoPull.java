@@ -181,6 +181,7 @@ public class PoolAutoPull {
         int items = 0;
         EssenceTier shown = null;
 
+        boolean visualSent = false;
         for (Direction dir : Direction.values()) {
             BlockPos npos = pos.relative(dir);
             // Не заглядываем в незагруженный чанк: getBlockEntity загрузил бы
@@ -227,6 +228,10 @@ public class PoolAutoPull {
                 space -= mana;
                 pulled += mana;
                 items += taken.getCount();
+                if (!visualSent) {
+                    SiphonParticles.transfer(level, pos, dir, taken);
+                    visualSent = true;
+                }
                 if (shown == null || tier.getLevel() > shown.getLevel()) {
                     shown = tier;
                 }

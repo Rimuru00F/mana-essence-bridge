@@ -1,0 +1,9 @@
+newmtl satin
+Kd 1 1 1
+Ka 0 0 0
+map_Kd manaessencebridge:block/birthday_pool_atlas
+
+newmtl luminous
+Kd 1 1 1
+Ka 1 1 1
+map_Kd manaessencebridge:block/birthday_pool_atlas
