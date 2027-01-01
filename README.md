@@ -1,25 +1,60 @@
-# Mana Essence Bridge
+<p align="center">
+  <img src="docs/mana-essence-bridge.png" width="160" height="160" alt="A green essence crystal sprouting above a Mana Pool">
+</p>
 
-A Botania addon that bridges Botania mana and Mystical Agriculture essence: an upgraded Mana Pool becomes a two-way exchange, and eight new Botania flowers grow, harvest, guard and feed an essence farm.
+<h1 align="center">Mana Essence Bridge</h1>
 
-[Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/mana-essence-bridge) · Minecraft **1.16.5**, **1.18.2**, **1.19.2** and **1.20.1**, Forge
+<p align="center">
+  <strong>4.1 · Visual Update</strong><br>
+  Minecraft Forge · 1.16.5 · 1.18.2 · 1.19.2 · 1.20.1
+</p>
 
-## How it works
+<p align="center">
+  <a href="https://www.curseforge.com/minecraft/mc-mods/mana-essence-bridge">Download on CurseForge</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#seasonal-relics">Seasonal relics</a> ·
+  <a href="#configuration">Configuration</a>
+</p>
 
-Craft an **Inferium Mana Catalyst** and right-click it onto a plain Mana Pool. The pool is now upgraded and can:
+Turn Mystical Agriculture essence into Botania mana, then spend that mana to buy essence back. Start with one Mana Pool and an Inferium Mana Catalyst. Add flowers to grow and harvest crops, link pools across your base, and use an Essence Condenser to automate the return trip.
+
+## What's new in 4.1
+
+- **Animated models.** All eight flowers and their floating variants now react to activity around them. Watch a Bumblebloom open when a bee approaches or a Boltbloom absorb a lightning strike.
+- **Visible pool status.** Expander Crystals glow brighter as the pool fills. Aim an Essence Siphon at a pool to see whether it is pulling essence, switched off or paused by redstone.
+- **Seasonal events.** Pools dress up for three holidays. Two new Curios charms, the [Lantern of Lost Souls and Snow Globe of Alfheim](#seasonal-relics), work all year.
+- **Equipment and tools.** The Wardenia Belt is visible on your character. All six Mana Catalysts, the Essence Condenser, Essence Mirror, Mana Ledger, Resonance Crystal, Condensation Lens and Birthday Mana Cake have new models. The two fertilizers now have distinct textures.
+- **Progression fixes.** Pool tier advancements go to the player who installs the catalyst. Carrying it or running automation no longer unlocks them. JEI also handles the Insanium catalyst correctly when tier 6 is unavailable.
+
+> [!IMPORTANT]
+> **Upgrading a quartz farm from 4.0?** Place Botania's **Alchemy Catalyst** directly beneath the pool to keep making Prosperity Shards. A plain pool now reliably produces Mana Quartz.
+
+| Block beneath the pool | Result from 1 Nether Quartz | Mana cost |
+| --- | --- | ---: |
+| No catalyst | 1 Mana Quartz | 250 |
+| Alchemy Catalyst | 1 Prosperity Shard | 5,000 |
+| Conjuration Catalyst | 2 Nether Quartz | 2,500 |
+
+## Getting started
+
+1. Install the Forge build for your Minecraft version alongside **Botania**, **Patchouli**, **Curios** and **Mystical Agriculture**. Add **Mystical Agradditions** for Insanium and the Halloween ritual.
+2. Craft an **Inferium Mana Catalyst** and right-click a Mana Pool with it. Install each subsequent catalyst on the same pool in tier order.
+3. Right-click the pool with one Inferium Essence to deposit **2,000 mana**. With at least **2,500 mana** in the pool, sneak and right-click with an empty hand to buy an Inferium Essence back at tier 1.
+
+The **Mana Essence Bridge** chapter of the **Lexica Botania** includes recipes and ritual diagrams. JEI also has information pages for both relics.
 
 | Action | Result |
 | --- | --- |
-| Right-click with essence | convert one |
-| Shift + right-click with essence | convert the whole stack |
-| Shift + right-click, empty hand | buy essence back with mana |
-| Hopper or pipe into the pool | the same, automated |
-| Right-click with an Essence Siphon | the pool starts pulling essence from adjacent chests (redstone pauses it) |
-| Shift + right-click with a Resonance Crystal | strip the top tier and get the catalyst back |
+| Right-click with essence | Convert one essence into mana |
+| Shift + right-click with essence | Convert as much of the stack as the pool can hold |
+| Shift + right-click with an empty hand | Buy the highest unlocked essence tier the pool can afford by default |
+| Feed essence through a hopper or pipe | Convert incoming essence into mana |
+| Right-click with an Essence Siphon | Toggle automatic collection from adjacent inventories |
+| Shift + right-click with a Resonance Crystal | Remove the top tier and recover its catalyst |
 
 ## Six tiers
 
-Each catalyst unlocks the next essence level, demands its own rung of Botania progression and doubles the pool's capacity:
+The first catalyst unlocks Inferium. Each further upgrade doubles the pool's capacity by default.
 
 | Tier | Essence | Mana given | Mana to buy | Pool holds | Crafted at |
 | --- | --- | --- | --- | --- | --- |
@@ -30,16 +65,16 @@ Each catalyst unlocks the next essence level, demands its own rung of Botania pr
 | 5 | Supremium | 512,000 | 640,000 | 16M | Terra Plate |
 | 6 | Insanium | 2,048,000 | 2,560,000 | 32M | Runic Altar |
 
-"Pool holds" is for a plain Mana Pool; Diluted and Fabulous pools scale from their own size. **Expander Crystals** placed against the pool add 25% more each, up to 8 per pool. **Tier 6 exists only with Mystical Agradditions installed.**
+The table shows default prices and capacities for a standard Mana Pool. Diluted and Fabulous pools scale from their own base capacities. Each connected **Expander Crystal** adds 25% capacity, up to eight crystals per pool. **Tier 6 requires Mystical Agradditions.**
 
-Catalysts apply strictly in order, and the higher tiers are out of reach until you have smelted Terrasteel, opened the Alfheim portal and beaten the Gaia Guardian — and, for tier 6, the Gaia Guardian II. Until a rung is cleared, its entry stays hidden in the Lexica Botania and its catalyst in JEI.
+Higher tiers follow Botania progression. Make Terrasteel, open the Alfheim portal and defeat the Gaia Guardian to unlock successive upgrades. Tier 6 also requires defeating the Gaia Guardian II. The Lexica Botania and JEI reveal catalysts as you progress.
 
 ## Automation
 
-- **Essence Siphon** — the pool pulls essence out of the chests touching it.
-- **Essence Condenser** — the buy-back, automated: turns pool mana into the chosen essence and pushes it into an adjacent chest, hopper or pipe. A reserve keeps part of the pool untouched; surplus mode only uses mana the pool has no room for. Works with a pool touching it or one up to 12 blocks away, bound with the Wand of the Forest.
-- **Mana Fertilizer** — Fertilized Essence steeped in a Mana Pool: grows every Mystical Agriculture crop in a 3x3 by two stages, by hand or from a dispenser. The Greater Mana Fertilizer, from the Terrestrial Agglomeration Plate, ripens a whole 5x5 at once.
-- **Pool network** — link your upgraded pools with an Essence Mirror (Shift + right-click), and mana evens out between them once a second, however far apart they are.
+- **Essence Siphon** pulls essence from adjacent chests. Green means enabled, red means disabled and amber means paused by redstone.
+- **Essence Condenser** turns pool mana into the chosen essence and pushes it into an adjacent chest, hopper or pipe. Set a reserve to protect part of the pool's mana, or choose surplus mode to use only overflow. Place the condenser against a pool or bind one up to 12 blocks away with the Wand of the Forest.
+- **Mana Fertilizer** advances Mystical Agriculture crops in a 3×3 area by two stages. Use it by hand or from a dispenser. Craft **Greater Mana Fertilizer** on the Terrestrial Agglomeration Plate to ripen a 5×5 area at once.
+- **Pool network** lets you link up to eight other pools to each upgraded pool. Bind an Essence Mirror to one pool and Shift + right-click another. Mana balances once a second while both pools are loaded in the same dimension. Redstone at either end pauses the link.
 - **Condensation Lens** — on a Mana Spreader aimed at an upgraded pool, bursts turn straight into Inferium instead of filling the pool.
 
 ## Flowers
@@ -48,41 +83,101 @@ Catalysts apply strictly in order, and the higher tiers are out of reach until y
 | --- | --- | --- |
 | **Mysticarnation** | functional | an Agricarnation for Mystical Agriculture crops |
 | **Reaperbloom** | functional | harvests ripe Mystical Agriculture crops in an 11x11 area and replants them |
-| **Wardenia** | functional | guards any farm: keeps farmland moist, stops trampling, pushes hostile mobs out, stops their projectiles, snuffs out explosions |
+| **Wardenia** | functional | keeps farmland moist, prevents trampling, repels hostile mobs and blocks their projectiles and explosions |
 | **Essentide** | generating | eats resource essences — the higher the crop tier, the more mana |
 | **Brookbell** | generating | mana from items drifting past in flowing water, without taking them |
 | **Boltbloom** | generating | catches lightning, and in a thunderstorm calls harmless lightning onto itself |
-| **Melodia** | generating | listens to note blocks; varied tunes pay more than one note on repeat |
-| **Bumblebloom** | generating | bees pollinate it, and every visit makes mana |
+| **Melodia** | generating | produces more mana from varied note block pitches than from one repeated note |
+| **Bumblebloom** | generating | makes mana when a bee pollinates it, then refills its nectar |
 
-Every flower also comes in a floating version on a Botania island: the flower plus any floating flower. Floating flowers spin and bob like Botania's, and the Manaseer Monocle shows every flower's radius.
+Combine any of these flowers with a floating flower to grow it on a Botania island. The island spins and bobs, and the Manaseer Monocle shows the flower's working radius.
 
 ## Tools
 
-- **Essence Mirror** — bind it to an upgraded pool and trade with it from anywhere in that dimension: right-click opens the pool's window (mana, prices, any essence to buy), Shift + right-click sends all your essence into the pool.
-- **Mana Ledger** — every upgraded pool you own in one window: tier, coordinates, distance and direction, mana, fill rate, which condenser draws from it and its pool-network links (hover a pool to light up the pools it is linked to).
+- **Essence Mirror** lets you trade with a bound pool from the same dimension. Right-click to view mana, prices and available essences. Shift + right-click in the air to deposit all your essence.
+- **Mana Ledger** lists the tier, coordinates, direction, distance, mana, fill rate and connected condensers for your upgraded pools. Hover over a pool to highlight its network links.
 - **Resonance Crystal** — strips the top tier off a pool and returns that catalyst intact, for mana from the pool itself. Sneaking is required, so a stray click can't undo your progress.
+- **Wardenia Belt** protects the farmland beneath your feet, repels hostile mobs and intercepts their projectiles and explosions. Equip it in the Curios belt slot and carry mana in a ring or tablet.
 
-A mined upgraded pool keeps its tier and its mana in the item, so it can be moved without losing anything.
+By default, mining an upgraded pool preserves its tier and mana in the dropped item.
 
-## Why exactly x4
+## Seasonal relics
 
-The exchange rate deliberately mirrors Mystical Agriculture's own ladder: 4 essences make 1 of the next tier, and the same in reverse. That isn't laziness, it's arithmetic — the Master Infusion Crystal has infinite durability, so climbing that ladder costs the player nothing. Any rate better than x4 becomes an infinite mana loop: buy cheap essence, craft it upward for free, sell it higher. At exactly x4 the loop pays nothing.
+Ritual dates follow the **server's real-world calendar**. Both relics work year-round in the **Curios charm slot**. Carry mana in rings or tablets to power their abilities.
 
-Buying back costs 25% more than selling, so the pool doesn't become free storage. The flowers follow the same rule: growing a crop with Mysticarnations always costs more mana than the Essentide gets back from its essence.
+| Date | Event | Pool decorations |
+| --- | --- | --- |
+| October 17 | Receive a Birthday Mana Cake once per year | Candles, confetti, balloons and a miniature cake |
+| October 31 | Summon the Lantern of Lost Souls | Pumpkins, wisps, bats and a specter |
+| December 24–25 and January 7 | Create the Snow Globe of Alfheim | Snow, string lights, presents and a star above a full pool |
+
+Higher catalyst tiers reveal more decorations. Each theme has its own [configuration switch](#configuration).
+
+<details>
+<summary><strong>Lantern of Lost Souls</strong> · Halloween altar, offerings and controls</summary>
+
+### Build the altar
+
+On **October 31**, perform the ritual near Minecraft midnight, between ticks **17,500 and 18,500**. Fill a Supremium or Insanium pool completely. The ritual consumes **10,000,000 mana** and requires **Mystical Agradditions** for the Insanium Essence.
+
+Place all nine blocks at the same height. Viewed from above, the altar looks like this.
+
+| Soul Lantern | Skeleton Skull | Soul Lantern |
+| :---: | :---: | :---: |
+| Skeleton Skull | **Full Mana Pool** | Skeleton Skull |
+| Soul Lantern | Skeleton Skull | Soul Lantern |
+
+Remove any **Alchemy Catalyst** beneath the pool so it won't convert the Ghast Tear. Drop **4 Insanium Essences, 4 Terrasteel Ingots, 1 Jack o'Lantern, 1 Ghast Tear and 1 Nether Star** into the pool yourself. Stay within eight blocks and collect the lantern. Each player can claim one per year.
+
+### Use the lantern
+
+Hostile mobs grant 1 soul, elites grant 5 and bosses grant 20. The lantern holds **100 souls**. Each kill has a 15% chance to restore one heart, rising to 30% when full.
+
+| Ability | Effect | Cost | Cooldown |
+| --- | --- | --- | --- |
+| Ghostly Retinue | Taking damage has a 20% chance to summon three guards for 15 seconds | 5 souls + 25,000 mana | 45 s |
+| Shadow Step · `V` | Vanish for 5 seconds, lose pursuers, move 50% faster and avoid fall damage | 10 souls + 50,000 mana | 60 s |
+| Release Souls · `G` | Deal 16 damage to enemies within 16 blocks, frighten them for 5 seconds and heal up to five hearts | 100 souls | Refill the lantern |
+
+You can rebind both keys in Controls. At night, the lantern grants night vision, Wither immunity, 15% faster movement and 25% extra weapon damage against undead. On Halloween, soul gains double, five guards answer the summons and both the retinue and Shadow Step cost half as much mana.
+
+</details>
+
+<details>
+<summary><strong>Snow Globe of Alfheim</strong> · Christmas ritual, rescue and gifts</summary>
+
+On **December 24–25 or January 7**, place a full **Snow Block** on **Livingrock**. Hold a **Mana Diamond** in your main hand and sneak-right-click the snow. The diamond becomes a globe and both blocks stay in place. Each player can claim **one globe per winter**. January 7 belongs to the preceding December's celebration.
+
+- **Last Miracle** saves you from a fatal hit, sets your health to half its maximum and protects you for 3 seconds. Totems take priority. The globe cannot save you from the void.
+- **Heart of Winter** prevents Slowness and increases movement speed on snow and ice by 30%.
+- **Frost Aura** slows hostile attackers for 3 seconds, with a 15% chance to freeze them for the first 2 seconds. Bosses are immune.
+- **Gift from Alfheim** gives you one 20% chance at a gift during the first 50 seconds of each Minecraft morning. Rare gifts include Elementium and Mana Diamonds.
+
+| Rescue | Mana cost | Shared cooldown |
+| --- | ---: | ---: |
+| Ordinary days | 500,000 | 30 minutes |
+| December 24–25 and January 7 | 250,000 | 10 minutes |
+
+</details>
+
+## Why the rate quadruples
+
+Mystical Agriculture combines four essences into one of the next tier. Four Inferium Essences and one Prudentium Essence therefore each yield **8,000 mana** at the default rates. Changing tiers with a Master Infusion Crystal gives no extra mana.
+
+Buying essence back costs 25% more than selling it. Growing a crop with Mysticarnations also costs more mana than the Essentide returns from its essence.
 
 ## Configuration
 
-`config/manaessencebridge-common.toml`:
+Edit `config/manaessencebridge-common.toml` to change the defaults below.
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| `manaPerInferium` | 2000 | mana per Inferium Essence; every tier above is worth 4x more |
+| `manaPerInferium` | 2000 | mana per Inferium Essence, multiplied by four at each tier |
 | `buyMarkupPercent` | 125 | buy-back price as a percent of the sell price |
 | `maxTier` | 5 | highest of the first five tiers the mod will handle |
 | `enableInsanium` | true | tier 6, when Mystical Agradditions is installed |
 | `boostCapacity` | true | upgraded pools hold x2 mana per tier above the first |
-| `buyHighestTier` | true | empty-hand buying: the best tier you can afford, or always Inferium |
+| `buyHighestTier` | true | buy the highest affordable tier with an empty hand, or always Inferium when disabled |
 | `automationEnabled` | true | accept essence from hoppers and pipes |
 | `pullFromContainers` | true | server-wide switch for the Essence Siphon |
 | `condenserIntervalTicks` | 2 | how often a condenser makes one essence |
@@ -93,13 +188,17 @@ Buying back costs 25% more than selling, so the pool doesn't become free storage
 | `expanderMaxCrystals` | 8 | Expander Crystals counted per pool |
 | `manaFertilizerStages` | 2 | growth stages a Mana Fertilizer gives each crop |
 | `poolGlow` | true | tier-coloured sparks over upgraded pools (client-side) |
+| `christmasPools` | true | Christmas decorations on December 24–25 and January 7 |
+| `birthdayPools` | true | birthday decorations on October 17 |
+| `halloweenPools` | true | Halloween decorations on October 31 |
+| `animateFloatingFlowers` | true | rotate and bob floating flower islands |
 | `showHud` | true | on-screen readout when looking at a pool |
 
-Every flower number is in the `[flowers]` section. The x4 step itself is deliberately not configurable, for the reason above.
+The seasonal switches control client-side decorations independently of `poolGlow`. They leave rituals and relic powers unchanged. Flower settings live in the `[flowers]` section. The fourfold exchange ratio is fixed.
 
-## For modpack makers: custom exchange rates
+## Custom exchange rates for modpacks
 
-Upgraded pools can take more than Mystical Agriculture essence. A datapack can add any item or item tag, with its own mana value and the pool tier it needs - put JSON files into `data/<namespace>/manaessencebridge_exchange/`:
+Use a datapack to give an item or item tag a mana value and a minimum pool tier. Save the following example as `data/<namespace>/manaessencebridge_exchange/gems.json`. It enables the two trades when Thermal is loaded.
 
 ```json
 {
@@ -111,46 +210,40 @@ Upgraded pools can take more than Mystical Agriculture essence. A datapack can a
 }
 ```
 
-`tier` defaults to 1, `required_mod` is optional (the file is skipped when that mod is missing), and a single entry can also sit at the root of the file. These items are accepted everywhere essence is - by hand, from hoppers and pipes, through the Essence Siphon and the Essence Mirror - and show their value in the tooltip. They are **sell-only**: a pool never gives them back, so they can't form a buy-low/sell-high loop through this mod. Pricing them is up to the pack; Mystical Agriculture essences always keep their own x4 ladder.
+`tier` defaults to 1. Omit `required_mod` to enable the file unconditionally. A single entry can also sit at the root of the file.
+
+Custom items show their mana value in the tooltip. Deposit them by hand, through hoppers or pipes, or with an Essence Siphon or Essence Mirror. These trades are **sell-only**. Pools never dispense custom items. Mystical Agriculture essences keep their fourfold exchange ratio.
 
 ## Compatibility
 
-This mod uses **no Mixins**. Everything goes through Botania's public API (`IManaPool` on 1.16.5 and 1.18.2, `ManaPool` on 1.19.2 and 1.20.1) and ordinary Forge events — no third-party bytecode is touched. The one exception is client-side: to show flower radii under the Manaseer Monocle, the flower renderer calls three public static helpers of Botania's own flower renderer and monocle. If a Botania version lacks them, the radius simply isn't drawn.
+| Mod | Integration |
+| --- | --- |
+| Botania and Patchouli | Mana Pools, flowers, crafting stations and the Lexica Botania |
+| Curios | Belt and charm slots for the Wardenia Belt and seasonal relics |
+| Mystical Agriculture | Essence exchange, crops and fertilizers |
+| Mystical Agradditions (optional) | Tier 6 and the Insanium Essence required for the Halloween ritual |
+| JEI (optional) | Exchange rates, recipes and relic instructions |
+| Jade or The One Probe (optional) | In-world information about pools |
 
-**Requires:** Botania and Mystical Agriculture. **Optional:** Mystical Agradditions (tier 6), JEI, Jade, The One Probe.
+Mana Essence Bridge uses Forge events and Botania's mana API without Mixins. The Manaseer Monocle radius overlay also calls Botania's client rendering helpers. If those helpers are unavailable, the flower still works without the overlay.
 
-## Repository layout
+## Building from source
 
-Four independent Gradle projects, one per Minecraft version:
+Each version has its own Gradle project. Open the directory for your target version and set `org.gradle.java.home` in its `gradle.properties` to your JDK path. Alternatively, remove that property and set `JAVA_HOME` to the matching JDK.
 
-```
-.            <- Minecraft 1.16.5, Forge 36.2.34, JDK 8
-1.18.2/      <- Minecraft 1.18.2, Forge 40.3.12, JDK 17
-1.19.2/      <- Minecraft 1.19.2, Forge 43.5.2,  JDK 17
-1.20.1/      <- Minecraft 1.20.1, Forge 47.4.23, JDK 17
-```
+| Minecraft | Project directory | Forge | JDK |
+| --- | --- | --- | --- |
+| 1.16.5 | [Repository root](./) | 36.2.34 | 8 |
+| 1.18.2 | [1.18.2](1.18.2/) | 40.3.12 | 17 |
+| 1.19.2 | [1.19.2](1.19.2/) | 43.5.2 | 17 |
+| 1.20.1 | [1.20.1](1.20.1/) | 47.4.23 | 17 |
 
-They share the design but not the code: between 1.16.5 and the others Minecraft renamed most of its classes, Forge replaced the capability system, JEI rewrote its plugin API, and Patchouli changed how books load content twice over. The 1.19.2 and 1.20.1 trees are near-identical and differ only in rendering (`PoseStack` vs `GuiGraphics`), creative-tab registration and library versions. The 1.18.2 tree is the 1.19.2 code with Botania's older API names (`IManaPool`, `TileEntityFunctionalFlower`), Jade 5 and JEI 10. Each tree is self-contained.
+Run `.\gradlew.bat build` in PowerShell or `sh gradlew build` on Linux and macOS. Find the finished JAR in that project's `build/libs/` directory.
 
-## Building
-
-Each project builds with its own wrapper:
-
-```
-gradlew build          # 1.16.5, from the repository root
-cd 1.18.2 && gradlew build
-cd 1.19.2 && gradlew build
-cd 1.20.1 && gradlew build
-```
-
-The jar lands in `build/libs/`.
-
-All four `gradle.properties` files pin `org.gradle.java.home` to a local JDK path, because the two versions need different Java releases (8 and 17) and the machine they were written on has neither as its default. **Change that line to your own JDK path**, or delete it and run Gradle with the right `JAVA_HOME`.
-
-Botania, JEI, Jade and The One Probe are pulled as `compileOnly` dependencies from CurseMaven (Modrinth Maven for 1.18.2), pinned by file id — no manual jar wrangling needed. Mystical Agriculture and Mystical Agradditions are not compile dependencies at all: their essences and crops are looked up by item id and reflection at runtime.
+Gradle resolves Botania, Curios, JEI, Jade and The One Probe as compile-time dependencies. The mod looks up Mystical Agriculture and Mystical Agradditions items at runtime.
 
 ## License
 
 MIT — see [LICENSE](LICENSE).
 
-The mod bundles no third-party code: Botania is used through its API, which its license explicitly exempts from the copyleft clause, plus calls (not copies) to the client helpers above; floating flowers reuse Botania's own model loader and island models by name. Mystical Agriculture and JEI are MIT.
+Floating flowers reference Botania's model loader and island models by name. The mod JAR contains no bundled third-party code.
